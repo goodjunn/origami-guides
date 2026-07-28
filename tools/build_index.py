@@ -1,7 +1,9 @@
 # -*- coding: utf-8 -*-
 """產生首頁索引：python3 tools/build_index.py　新增教學時只要在 GUIDES 追加一筆。"""
-import base64, io, os
+import base64, io, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image
+from analytics import SNIPPET, INDEX_TRACKING_JS
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -19,7 +21,7 @@ def cover(slug, fn, px=460):
 
 
 items = "".join(f"""
-      <a class="card" href="guides/{slug}/index.html">
+      <a class="card" href="guides/{slug}/index.html" data-guide="{slug}">
         <img src="data:image/jpeg;base64,{cover(slug, fn)}" alt="{title}">
         <div class="meta">
           <h2>{title}</h2>
@@ -34,6 +36,7 @@ html = f"""<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>摺紙教學 · Jüniuz Lab</title>
+{SNIPPET}
 <style>
   :root {{
     --ground:#EFEDE7; --card:#FFF; --ink:#221E1A; --sub:#6E665C;
@@ -74,6 +77,7 @@ html = f"""<!DOCTYPE html>
     </div>
     <footer>{COPYRIGHT}</footer>
   </div>
+{INDEX_TRACKING_JS}
 </body>
 </html>
 """

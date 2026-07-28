@@ -47,6 +47,20 @@ python3 tools/build_index.py
 
 需求：Python 3 與 Pillow（`pip install pillow`）。PDF 使用系統的 Noto CJK 字型。
 
+## 分析追蹤
+
+所有頁面共用 `tools/analytics.py` 內的 GA4 與 Microsoft Clarity 追蹤碼，重新產生頁面時自動注入。更換或停用只需改這一個檔案，再重跑產生指令。
+
+自訂事件：
+
+| 事件 | 觸發時機 | 參數 |
+|---|---|---|
+| `step_view` | 步驟卡片進入畫面 50% 且停留滿 1 秒（每次載入每步只送一次） | `guide` `step` `step_title` |
+| `step_click` | 點擊／點按步驟卡片 | `guide` `step` `step_title` |
+| `guide_open` | 首頁點擊教學卡片 | `guide` |
+
+Clarity 會收到同名事件（例如 `step_view_7`），可用來篩選錄影片段。GA4 若要在報表中用 `step`、`step_title` 拆分，需先到「管理 → 自訂定義」建立同名的自訂維度。
+
 ## 製作原則
 
 - 圖片為主，文字只講一個動作，避免搶掉照片的資訊量。

@@ -2,6 +2,7 @@
 """產生單一檔案的教學頁：python3 tools/build_html.py lotus-shoe"""
 import base64, importlib, io, os, sys
 from PIL import Image
+from analytics import SNIPPET, STEP_TRACKING_JS
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SLUG = sys.argv[1] if len(sys.argv) > 1 else "lotus-shoe"
@@ -36,7 +37,7 @@ for i, (title, desc) in enumerate(C.STEPS, 1):
     b64 = embed(os.path.join(GDIR, "images", f"step-{i:02d}.jpg"))
     tag = f'<span class="rep">{C.REPEAT_LABEL}</span>' if i in C.REPEAT else ""
     note = (f'<div class="note"><span>備註</span><p>{C.NOTES[i]}</p></div>') if i in C.NOTES else ""
-    cards.append(f"""      <figure class="step">
+    cards.append(f"""      <figure class="step" data-step="{i}" data-title="{title}">
         <div class="shot">
           <img src="data:image/jpeg;base64,{b64}" alt="步驟{i}：{title}">
           <span class="seal"><b>{i}</b></span>{arrows_svg(i)}
@@ -48,11 +49,12 @@ for i, (title, desc) in enumerate(C.STEPS, 1):
       </figure>""")
 
 html = f"""<!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-guide="{C.SLUG}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{C.TITLE} · {C.TITLE_SUFFIX}</title>
+{SNIPPET}
 <style>
   :root {{
     --ground:#EFEDE7; --card:#FFFFFF; --ink:#221E1A; --sub:#6E665C;
@@ -130,6 +132,7 @@ html = f"""<!DOCTYPE html>
     </footer>
     <p class="copyright">{C.COPYRIGHT}</p>
   </div>
+{STEP_TRACKING_JS}
 </body>
 </html>
 """
