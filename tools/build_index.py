@@ -22,7 +22,7 @@ GUIDES = [
 COPYRIGHT = "© 2026 Jüniuz Lab"
 DISCLAIMER = "圖解依宮廟朋友的經驗整理，實際請以所屬宮廟或師父為準。"
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
-         '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">')
+         '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">')
 ARROW = '<span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span>'
 
 PETALS = "".join(f'<ellipse cx="0" cy="-30" rx="12" ry="27" transform="rotate({a})" fill="{c}"/>'

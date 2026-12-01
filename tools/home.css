@@ -17,7 +17,7 @@
   --clay:     #B8735C;   /* 圖形 */
   --clay-d:   #874A38;   /* 文字用：「即將推出」等狀態（在最深的卡片底上 4.7:1） */
 
-  --serif: "Cream", "Songti TC", "Noto Serif CJK TC", serif;
+  --serif: "Cream", "Noto Serif TC", "Songti TC", serif;   /* Cream 缺檔時退回 Noto Serif TC（開源） */
   --sans:  "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
 }
 
