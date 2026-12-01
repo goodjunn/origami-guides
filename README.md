@@ -25,6 +25,9 @@
     ├── build_pdf.py            # 產生列印版 PDF
     ├── build_index.py          # 產生首頁索引與 sitemap.xml
     ├── build_og.py             # 產生分享預覽圖 og/*.jpg
+    ├── home.css                # 首頁樣式（色票、紙紋、卡片），build_index.py 會內嵌
+    ├── cutout.py               # 成品照去背成透明圖（示意用，正式版建議手動去背）
+    ├── make_wordmark.py        # 產生 assets/wordmark.svg（ORIGAMI 折紙字標）
     └── seo.py                  # 網址、首頁 META、<head> 的 SEO / OG 標籤
 ```
 
@@ -43,7 +46,7 @@ cp tools/content_lotus_shoe.py tools/content_<slug>.py
 python3 tools/build_html.py <slug>
 python3 tools/build_pdf.py <slug>
 
-# 4. 在 tools/build_index.py 的 GUIDES 追加一筆，重建首頁（同時更新 sitemap.xml）
+# 4. 準備去背封面 guides/<slug>/cover.webp（透明背景、長邊 640px），再在 tools/build_index.py 的 GUIDES 追加一筆，重建首頁（同時更新 sitemap.xml）
 python3 tools/build_index.py
 
 # 5. 產生分享預覽圖

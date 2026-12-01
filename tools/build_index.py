@@ -1,35 +1,33 @@
 # -*- coding: utf-8 -*-
 """產生首頁索引：python3 tools/build_index.py　新增教學時只要在 GUIDES 追加一筆。"""
-import base64, io, os, sys
+import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from PIL import Image
 from analytics import snippet, INDEX_TRACKING_JS
 from seo import SITE, HOME_META, head_tags
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-# (資料夾, 標題, 一句說明, 步驟數, 封面圖檔名)
+# (資料夾, 標題, 步驟數, 去背封面圖檔名)　封面放在 guides/<資料夾>/ 底下，透明 WebP
 GUIDES = [
-    ("lotus-shoe", "蓮花鞋", "用大悲咒蓮花紙摺出鞋頭蓮花朝外的蓮花鞋。", 11, "step-11.jpg"),
+    ("lotus-shoe", "蓮花鞋", 11, "cover.webp"),
 ]
-COPYRIGHT = "© 2026 Jüniuz Lab. All rights reserved."
+COMING = "蓮花 18 張、紙衣服等教學製作中，陸續新增。"
+COPYRIGHT = "© 2026 Jüniuz Lab"
+DISCLAIMER = "圖解依宮廟朋友的經驗整理，實際請以所屬宮廟或師父為準。"
+TONES = ["leaf", "clay", ""]  # 卡片底色輪流：葉綠淡染、陶土淡染、紙影
+FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+         '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@600&display=swap" rel="stylesheet">')
+ARROW = '<span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span>'
 
-
-def cover(slug, fn, px=460):
-    im = Image.open(os.path.join(ROOT, "guides", slug, "images", fn)).resize((px, px), Image.LANCZOS)
-    buf = io.BytesIO(); im.save(buf, "JPEG", quality=78, optimize=True)
-    return base64.b64encode(buf.getvalue()).decode()
-
+CSS = open(os.path.join(ROOT, "tools", "home.css"), encoding="utf-8").read()
 
 items = "".join(f"""
-      <a class="card" href="guides/{slug}/index.html" data-guide="{slug}">
-        <img src="data:image/jpeg;base64,{cover(slug, fn)}" alt="{title}">
-        <div class="meta">
-          <h2>{title}</h2>
-          <p>{desc}</p>
-          <span class="badge">{n} 步</span>
-        </div>
-      </a>""" for slug, title, desc, n, fn in GUIDES)
+      <a class="card {TONES[i % 3]}" href="guides/{slug}/index.html" data-guide="{slug}">
+        {ARROW}
+        <div class="art"><img src="guides/{slug}/{fn}" alt="{title}成品" width="320" loading="lazy"></div>
+        <h2>{title}</h2>
+        <p class="sub">{n} 步</p>
+      </a>""" for i, (slug, title, n, fn) in enumerate(GUIDES))
 
 html = f"""<!DOCTYPE html>
 <html lang="zh-Hant">
@@ -37,46 +35,23 @@ html = f"""<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {head_tags(HOME_META, "", "website")}
+{FONTS}
 {snippet()}
 <style>
-  :root {{
-    --ground:#EFEDE7; --card:#FFF; --ink:#221E1A; --sub:#6E665C;
-    --seal:#B7302B; --gold:#C89B33; --line:#DCD7CC;
-    --serif:"Songti TC","Noto Serif TC","PingFang TC",serif;
-    --sans:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
-  }}
-  * {{ box-sizing:border-box; }}
-  body {{ margin:0; background:var(--ground); color:var(--ink); font-family:var(--sans); }}
-  .wrap {{ max-width:980px; margin:0 auto; padding:56px 24px 72px; }}
-  .eyebrow {{ font-size:14px; letter-spacing:.32em; color:var(--seal); font-weight:600; margin:0 0 14px; }}
-  h1 {{ font-family:var(--serif); font-size:clamp(30px,5vw,44px); margin:0; letter-spacing:.06em; }}
-  .lede {{ margin:14px 0 40px; font-size:17px; line-height:1.7; color:var(--sub); }}
-  .list {{ display:grid; gap:24px; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); }}
-  .card {{
-    display:flex; gap:16px; align-items:center; text-decoration:none; color:inherit;
-    background:var(--card); border:1px solid var(--line); border-radius:4px; padding:14px;
-    transition:border-color .15s, transform .15s;
-  }}
-  .card:hover, .card:focus-visible {{ border-color:var(--seal); transform:translateY(-2px); }}
-  .card img {{ width:104px; height:104px; object-fit:cover; border-radius:3px; flex:none; }}
-  .meta h2 {{ font-family:var(--serif); font-size:22px; margin:0 0 6px; letter-spacing:.04em; }}
-  .meta p {{ margin:0 0 8px; font-size:15px; line-height:1.6; color:var(--sub); }}
-  .badge {{
-    display:inline-block; padding:2px 10px; font-size:13px; font-weight:600; color:#8A6B14;
-    background:#FBF3DE; border:1px solid #E7D6A6; border-radius:999px;
-  }}
-  footer {{ margin-top:48px; padding-top:20px; border-top:1px solid var(--line); font-size:13px;
-            letter-spacing:.08em; color:var(--sub); }}
-</style>
+{CSS}</style>
 </head>
 <body>
   <div class="wrap">
-    <p class="eyebrow">Jüniuz Lab</p>
-    <h1>摺紙教學</h1>
-    <p class="lede">每一步一張照片、一句說明，看圖就能折。持續新增。</p>
-    <div class="list">{items}
-    </div>
-    <footer>{COPYRIGHT}</footer>
+    <div class="top"><b>往生折紙教學</b><span>{len(GUIDES)} 項教學</span></div>
+    <header class="hero">
+      <img class="wordmark" src="assets/wordmark.svg" alt="ORIGAMI">
+      <h1>往生折紙教學</h1>
+      <p>喪事期間家屬自己折的圖解。每一步一張照片、一句說明，看圖就能折。</p>
+    </header>
+    <main class="grid{" few" if len(GUIDES) < 3 else ""}">{items}
+    </main>
+    <p class="coming">{COMING}</p>
+    <footer class="site"><p>{DISCLAIMER}</p><p>{COPYRIGHT}</p></footer>
   </div>
 {INDEX_TRACKING_JS}
 </body>
