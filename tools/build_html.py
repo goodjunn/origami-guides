@@ -55,8 +55,12 @@ for i, (title, desc) in enumerate(C.STEPS, 1):
 lede = f'<p class="lede">{C.LEDE}</p>' if C.LEDE else ""
 # 全站固定的閱讀說明：每篇教學都一樣，放在步驟區塊的標題列，不寫進各教學的內容檔
 STEPS_NOTE = "照片是每一步完成後的樣子。"
-rows = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in getattr(C, "MATERIALS", []) if v)
-materials = f'\n      <section class="materials"><h2>準備材料</h2><dl>{rows}</dl></section>' if rows else ""
+# 概要：步數與準備材料放在同一張規格表，格式一致。短的項目並排，長的項目（如紙張說明）獨占一列
+facts = [("步驟", f"{len(C.STEPS)} 步")] + [(k, v) for k, v in getattr(C, "MATERIALS", []) if v]
+facts.sort(key=lambda kv: len(kv[1]) > 20)
+wide = lambda v: ' class="wide"' if len(v) > 20 else ""
+rows = "".join(f"<div{wide(v)}><dt>{k}</dt><dd>{v}</dd></div>" for k, v in facts)
+specs = f'\n      <dl class="specs" aria-label="概要與準備材料">{rows}</dl>'
 
 html = f"""<!DOCTYPE html>
 <html lang="zh-Hant" data-guide="{C.SLUG}">
@@ -74,9 +78,8 @@ html = f"""<!DOCTYPE html>
   <div class="wrap guide">
     <div class="top"><a class="brand" href="../../">紙引・手帖</a><a class="back" href="../../">← 全部教學</a></div>
     <header class="intro">
-      <p class="count">{len(C.STEPS)} 步</p>
       <h1>{C.TITLE}</h1>
-      {lede}{materials}
+      {lede}{specs}
       <div class="key"><span>關鍵</span><p>{C.KEY}</p></div>
     </header>
 

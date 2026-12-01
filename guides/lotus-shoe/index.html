@@ -85,20 +85,19 @@ footer.site p { margin: 0; }
 .top .back:hover { color: var(--accent-d); }
 
 header.intro { padding: 56px 0 36px; border-bottom: 1px solid var(--line); margin-bottom: 36px; }
-.count { font-size: 15px; letter-spacing: .16em; color: var(--accent-d); margin: 0 0 8px; }   /* 步數：重點色（文字用） */
 header.intro h1 { font-family: var(--serif); font-weight: 500; margin: 0; font-size: clamp(30px, 5.2vw, 44px);
                   letter-spacing: .14em; line-height: 1.25; }
 .lede { margin: 14px 0 0; font-size: 16.5px; color: var(--ink-2); max-width: 40em; }
 
-/* 準備材料：標題下方的規格表，項目名稱用重點色 */
-.materials { margin: 26px 0 0; }
-header.intro h1 + .materials { margin-top: 30px; }
-.materials h2 { font-family: var(--serif); font-weight: 500; font-size: 17px; letter-spacing: .16em; margin: 0 0 8px; }
-.materials dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 32px;
-                border-top: 1px solid var(--line); }
-.materials div { display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
-.materials dt { flex: none; width: 3em; font-size: 14px; letter-spacing: .14em; color: var(--accent-d); }
-.materials dd { margin: 0; font-size: 15.5px; }
+/* 概要規格表：步數＋準備材料，同一種格式；項目名稱用重點色（文字用） */
+.specs { margin: 28px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0 32px;
+         border-top: 1px solid var(--line); }
+.specs div { display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.specs .wide { grid-column: 1 / -1; }
+.specs dt { flex: none; width: 3em; font-size: 14px; letter-spacing: .14em; color: var(--accent-d); line-height: 1.75; }
+.specs dd { margin: 0; font-size: 15.5px; }
+.lede + .specs { margin-top: 20px; }
+
 /* 關鍵提醒、步驟備註、重複標籤：輔助色的淺底色 */
 .key { margin: 24px 0 0; padding: 16px 20px 16px 18px; background: var(--second-lt); border-radius: 0 6px 6px 0;
        border: 1px solid var(--accent); border-left-width: 3px;   /* 全頁唯一的重點提醒：重點色 1px 外框＋左側 3px 直條 */
@@ -148,10 +147,9 @@ footer.site { margin-top: 40px; }
   <div class="wrap guide">
     <div class="top"><a class="brand" href="../../">紙引・手帖</a><a class="back" href="../../">← 全部教學</a></div>
     <header class="intro">
-      <p class="count">11 步</p>
       <h1>蓮花鞋</h1>
       
-      <section class="materials"><h2>準備材料</h2><dl><div><dt>紙張</dt><dd>正方形、單面印刷的蓮花紙。喪事期間用印有「極樂世界」的蓮花紙，本教學照片以大悲咒蓮花紙示範。</dd></div><div><dt>張數</dt><dd>每隻 1 張，一雙 2 張。</dd></div></dl></section>
+      <dl class="specs" aria-label="概要與準備材料"><div><dt>步驟</dt><dd>11 步</dd></div><div><dt>張數</dt><dd>每隻 1 張，一雙 2 張。</dd></div><div class="wide"><dt>紙張</dt><dd>正方形、單面印刷的蓮花紙。喪事期間用印有「極樂世界」的蓮花紙，本教學照片以大悲咒蓮花紙示範。</dd></div></dl>
       <div class="key"><span>關鍵</span><p>目標是完成時<b>鞋頭的蓮花朝外</b>。所以第一步要把印面（有紅色蓮花那面）朝上，之後全程保持印面在外側。</p></div>
     </header>
 

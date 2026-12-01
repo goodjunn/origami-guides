@@ -5,20 +5,19 @@
 .top .back:hover { color: var(--accent-d); }
 
 header.intro { padding: 56px 0 36px; border-bottom: 1px solid var(--line); margin-bottom: 36px; }
-.count { font-size: 15px; letter-spacing: .16em; color: var(--accent-d); margin: 0 0 8px; }   /* 步數：重點色（文字用） */
 header.intro h1 { font-family: var(--serif); font-weight: 500; margin: 0; font-size: clamp(30px, 5.2vw, 44px);
                   letter-spacing: .14em; line-height: 1.25; }
 .lede { margin: 14px 0 0; font-size: 16.5px; color: var(--ink-2); max-width: 40em; }
 
-/* 準備材料：標題下方的規格表，項目名稱用重點色 */
-.materials { margin: 26px 0 0; }
-header.intro h1 + .materials { margin-top: 30px; }
-.materials h2 { font-family: var(--serif); font-weight: 500; font-size: 17px; letter-spacing: .16em; margin: 0 0 8px; }
-.materials dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 32px;
-                border-top: 1px solid var(--line); }
-.materials div { display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
-.materials dt { flex: none; width: 3em; font-size: 14px; letter-spacing: .14em; color: var(--accent-d); }
-.materials dd { margin: 0; font-size: 15.5px; }
+/* 概要規格表：步數＋準備材料，同一種格式；項目名稱用重點色（文字用） */
+.specs { margin: 28px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0 32px;
+         border-top: 1px solid var(--line); }
+.specs div { display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.specs .wide { grid-column: 1 / -1; }
+.specs dt { flex: none; width: 3em; font-size: 14px; letter-spacing: .14em; color: var(--accent-d); line-height: 1.75; }
+.specs dd { margin: 0; font-size: 15.5px; }
+.lede + .specs { margin-top: 20px; }
+
 /* 關鍵提醒、步驟備註、重複標籤：輔助色的淺底色 */
 .key { margin: 24px 0 0; padding: 16px 20px 16px 18px; background: var(--second-lt); border-radius: 0 6px 6px 0;
        border: 1px solid var(--accent); border-left-width: 3px;   /* 全頁唯一的重點提醒：重點色 1px 外框＋左側 3px 直條 */
