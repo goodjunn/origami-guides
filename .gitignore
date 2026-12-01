@@ -2,3 +2,7 @@ __pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
+
+# 市場分析報告（本機檔案）
+report.html
+origami-guides-report.pdf
