@@ -23,7 +23,9 @@
     ├── content_lotus_shoe.py   # 文案、備註、箭頭座標
     ├── build_html.py           # 產生教學頁
     ├── build_pdf.py            # 產生列印版 PDF
-    └── build_index.py          # 產生首頁索引
+    ├── build_index.py          # 產生首頁索引與 sitemap.xml
+    ├── build_og.py             # 產生分享預覽圖 og/*.jpg
+    └── seo.py                  # 網址、首頁 META、<head> 的 SEO / OG 標籤
 ```
 
 文案與圖片是分離的：所有文字、步驟備註、疊在照片上的箭頭座標都寫在 `tools/content_<slug>.py`，HTML 與 PDF 共用同一份，改一次兩邊同步。
@@ -41,15 +43,20 @@ cp tools/content_lotus_shoe.py tools/content_<slug>.py
 python3 tools/build_html.py <slug>
 python3 tools/build_pdf.py <slug>
 
-# 4. 在 tools/build_index.py 的 GUIDES 追加一筆，重建首頁
+# 4. 在 tools/build_index.py 的 GUIDES 追加一筆，重建首頁（同時更新 sitemap.xml）
 python3 tools/build_index.py
+
+# 5. 產生分享預覽圖
+python3 tools/build_og.py
 ```
+
+每份 `content_<slug>.py` 都要有 `META`（搜尋結果的 title、description，以及 LINE / FB 分享用的 og 文案與預覽圖文字），首頁的 META 在 `tools/seo.py`。標題以「往生」開頭、用「折」字，不放品牌名。
 
 需求：Python 3 與 Pillow（`pip install pillow`）。PDF 使用系統的 Noto CJK 字型。
 
 ## 分析追蹤
 
-所有頁面共用 `tools/analytics.py` 內的 GA4 與 Microsoft Clarity 追蹤碼，重新產生頁面時自動注入。更換或停用只需改這一個檔案，再重跑產生指令。
+所有頁面載入網站根目錄的 `analytics.js`（GA4、Microsoft Clarity、滾動深度），由 `tools/analytics.py` 在重新產生頁面時注入。更換 ID 改 `analytics.js` 即可，不必重跑產生指令。
 
 自訂事件：
 

@@ -2,7 +2,8 @@
 """產生單一檔案的教學頁：python3 tools/build_html.py lotus-shoe"""
 import base64, importlib, io, os, sys
 from PIL import Image
-from analytics import SNIPPET, STEP_TRACKING_JS
+from analytics import snippet, STEP_TRACKING_JS
+from seo import head_tags
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SLUG = sys.argv[1] if len(sys.argv) > 1 else "lotus-shoe"
@@ -53,8 +54,8 @@ html = f"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{C.TITLE} · {C.TITLE_SUFFIX}</title>
-{SNIPPET}
+{head_tags(C.META, f"guides/{C.SLUG}/", "article")}
+{snippet("../../")}
 <style>
   :root {{
     --ground:#EFEDE7; --card:#FFFFFF; --ink:#221E1A; --sub:#6E665C;

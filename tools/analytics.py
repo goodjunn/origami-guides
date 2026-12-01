@@ -1,25 +1,10 @@
 # -*- coding: utf-8 -*-
-"""共用追蹤碼。首頁與各教學頁都由這裡注入，換 ID 只需改這一個檔案。"""
+"""共用追蹤碼注入。GA4 / Clarity 的 ID 寫在網站根目錄的 analytics.js，換 ID 改那個檔案。"""
 
-GA_ID = "G-K96MZD53ZZ"
-CLARITY_ID = "xtlituu58e"
-
-SNIPPET = f"""<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){{dataLayer.push(arguments);}}
-  gtag('js', new Date());
-  gtag('config', '{GA_ID}');
-</script>
-<!-- Microsoft Clarity -->
-<script type="text/javascript">
-  (function(c,l,a,r,i,t,y){{
-    c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};
-    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-  }})(window, document, "clarity", "script", "{CLARITY_ID}");
-</script>"""
+def snippet(prefix=""):
+    """載入共用的 analytics.js（GA4 + Clarity + 滾動深度）。prefix 為頁面到網站根目錄的相對路徑。"""
+    return (f'<!-- Analytics: Google Analytics + Microsoft Clarity + 滾動深度追蹤（共用檔案） -->\n'
+            f'<script src="{prefix}analytics.js"></script>')
 
 
 # 步驟卡片追蹤：進入視窗滿 1 秒送出 step_view，點擊送出 step_click。

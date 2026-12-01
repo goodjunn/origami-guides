@@ -3,7 +3,8 @@
 import base64, io, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image
-from analytics import SNIPPET, INDEX_TRACKING_JS
+from analytics import snippet, INDEX_TRACKING_JS
+from seo import SITE, HOME_META, head_tags
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -35,8 +36,8 @@ html = f"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>摺紙教學 · Jüniuz Lab</title>
-{SNIPPET}
+{head_tags(HOME_META, "", "website")}
+{snippet()}
 <style>
   :root {{
     --ground:#EFEDE7; --card:#FFF; --ink:#221E1A; --sub:#6E665C;
@@ -85,3 +86,12 @@ html = f"""<!DOCTYPE html>
 out = os.path.join(ROOT, "index.html")
 open(out, "w", encoding="utf-8").write(html)
 print(out, os.path.getsize(out) // 1024, "KB")
+
+# sitemap.xml：首頁與每篇教學頁（不收錄 PDF）
+urls = [SITE] + [f"{SITE}guides/{slug}/" for slug, *_ in GUIDES]
+sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+           + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls)
+           + "</urlset>\n")
+open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write(sitemap)
+print(os.path.join(ROOT, "sitemap.xml"), len(urls), "URLs")
