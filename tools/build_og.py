@@ -10,7 +10,8 @@ from seo import HOME_META, SITE_NAME
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "og")
 W, H = 1200, 630
-GROUND, INK, SUB, SEAL, GOLD = (239, 237, 231), (34, 30, 26), (110, 102, 92), (183, 48, 43), (200, 155, 51)
+# 色彩方案 A「和紙茶韻」：底色雁皮紙白、內文濃墨灰、次要文字、重點色陶紅、主色焙茶暖棕、主色文字用
+GROUND, INK, SUB, ACCENT, PRIMARY, PRIMARY_D = (247, 245, 240), (62, 58, 54), (92, 88, 84), (184, 107, 82), (140, 122, 107), (95, 84, 71)
 SERIF = ("/System/Library/Fonts/Supplemental/Songti.ttc", 1)   # 宋體-繁 粗體
 SANS = ("/System/Library/Fonts/STHeiti Medium.ttc", 0)
 
@@ -26,27 +27,31 @@ def fit(d, text, spec, size, maxw):
     return font(spec, size)
 
 
+def dotted(d, x, y, text, f, fill, gap):
+    """系統的宋體、黑體都沒有「・」字形，分隔點改用畫的。"""
+    parts = text.split("・")
+    top, bot = d.textbbox((0, y), parts[0], font=f)[1::2]
+    cy = (top + bot) / 2  # 依實際字高置中
+    for k, p in enumerate(parts):
+        if k:
+            d.ellipse([x + gap / 2 - 4, cy - 4, x + gap / 2 + 4, cy + 4], fill=PRIMARY)
+            x += gap
+        d.text((x, y), p, font=f, fill=fill)
+        x += d.textlength(p, font=f)
+
+
 def render(name, heading, sub, photo_path):
     im = Image.new("RGB", (W, H), GROUND)
     ph = Image.open(photo_path).convert("RGB").resize((H, H), Image.LANCZOS)
     im.paste(ph, (W - H, 0))
     d = ImageDraw.Draw(im)
-    d.rectangle([0, 0, 14, H], fill=SEAL)
+    d.rectangle([0, 0, 14, H], fill=ACCENT)
     x, maxw = 72, W - H - 72 - 40
     fh = fit(d, heading, SERIF, 84, maxw)
     d.text((x, 200), heading, font=fh, fill=INK)
-    d.rectangle([x, 330, x + 72, 336], fill=GOLD)
-    # 系統黑體沒有「・」字形，分隔點改用畫的
-    parts, gap = sub.split("・"), 44
-    fs = fit(d, "".join(parts) + " " * 2 * (len(parts) - 1), SANS, 40, maxw)
-    cx, cy = x, 370 + fs.size * 0.56
-    for k, p in enumerate(parts):
-        if k:
-            d.ellipse([cx + gap / 2 - 4, cy - 4, cx + gap / 2 + 4, cy + 4], fill=GOLD)
-            cx += gap
-        d.text((cx, 370), p, font=fs, fill=SUB)
-        cx += d.textlength(p, font=fs)
-    d.text((x, H - 90), SITE_NAME, font=font(SANS, 28), fill=SEAL)
+    d.rectangle([x, 330, x + 72, 336], fill=PRIMARY)
+    dotted(d, x, 370, sub, fit(d, sub.replace("・", "  "), SANS, 40, maxw), SUB, 44)
+    dotted(d, x, H - 92, SITE_NAME, font(SERIF, 34), PRIMARY_D, 30)
     os.makedirs(OUT, exist_ok=True)
     out = os.path.join(OUT, name + ".jpg")
     im.save(out, "JPEG", quality=86, optimize=True)

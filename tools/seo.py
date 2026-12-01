@@ -3,8 +3,8 @@
 from html import escape
 
 SITE = "https://goodjunn.github.io/origami-guides/"
-SITE_NAME = "往生折紙教學"
-THEME = "#B7302B"
+SITE_NAME = "紙引・手帖"  # 網站品牌名：LINE / FB 分享預覽與分享圖都用這個
+THEME = "#F7F5F0"  # 手機瀏覽器網址列顏色：色彩方案 A 底色
 
 # 首頁的搜尋結果與分享預覽文案；新增教學上線後記得更新 description 的「目前收錄」
 HOME_META = {
