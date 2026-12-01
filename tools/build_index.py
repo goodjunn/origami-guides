@@ -55,7 +55,7 @@ def card(i, slug, title, n, icon):
            if os.path.exists(cover) else ICON[icon])
     style = f'style="--d:{tone(i, 3)};--m:{tone(i, 2)}"'
     if n:
-        return (f'\n      <a class="card" {style} href="guides/{slug}/index.html" data-guide="{slug}">\n'
+        return (f'\n      <a class="card" {style} href="guides/{slug}/" data-guide="{slug}">\n'
                 f'        <div class="row"><span class="tag">{n} 步</span>{ARROW}</div>\n'
                 f'        <div class="art">{art}</div>\n        <h2>{title}{badge}</h2>\n      </a>')
     return (f'\n      <div class="card soon" {style} aria-disabled="true">\n'
