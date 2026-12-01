@@ -13,7 +13,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # 等 cover.webp 放進去就會自動換成真正的成品圖。卡片順序就是首頁順序。
 GUIDES = [
     ("lotus-shoe", "蓮花鞋", 11, "lotus"),
-    ("lotus-18", "蓮花 18 張", None, "lotus"),
+    ("lotus-18", "蓮花", None, "lotus"),
     ("paper-shirt", "紙衣服", None, "shirt"),
     ("paper-pants", "紙褲子", None, "pants"),
     ("paper-skirt-long", "長裙", None, "skirt-long"),
@@ -41,10 +41,15 @@ tone = lambda i, cols: TONES[(i % cols + i // cols) % 3]
 CSS = css("theme", "home")
 
 
+# 標題旁的小標籤（規格），例如蓮花的張數
+BADGES = {"lotus-18": "18 張"}
+
+
 def card(i, slug, title, n, icon):
     if n:  # 已上線：標題與步數以教學內容檔為準
         C = importlib.import_module("content_" + slug.replace("-", "_"))
         title, n = C.TITLE, len(C.STEPS)
+    badge = f'<span class="badge">{BADGES[slug]}</span>' if slug in BADGES else ""
     cover = os.path.join(ROOT, "guides", slug, "cover.webp")
     art = (f'<img src="guides/{slug}/cover.webp" alt="{title}成品" width="320" loading="lazy">'
            if os.path.exists(cover) else ICON[icon])
@@ -52,10 +57,10 @@ def card(i, slug, title, n, icon):
     if n:
         return (f'\n      <a class="card" {style} href="guides/{slug}/index.html" data-guide="{slug}">\n'
                 f'        <div class="row"><span class="tag">{n} 步</span>{ARROW}</div>\n'
-                f'        <div class="art">{art}</div>\n        <h2>{title}</h2>\n      </a>')
+                f'        <div class="art">{art}</div>\n        <h2>{title}{badge}</h2>\n      </a>')
     return (f'\n      <div class="card soon" {style} aria-disabled="true">\n'
             f'        <div class="row"><span class="tag soon">即將推出</span>{ARROW}</div>\n'
-            f'        <div class="art">{art}</div>\n        <h2>{title}</h2>\n      </div>')
+            f'        <div class="art">{art}</div>\n        <h2>{title}{badge}</h2>\n      </div>')
 
 
 items = "".join(card(i, *g) for i, g in enumerate(GUIDES))
