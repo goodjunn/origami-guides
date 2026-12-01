@@ -66,7 +66,6 @@ def card(i, slug, title, n, icon):
 
 
 items = "".join(card(i, *g) for i, g in enumerate(GUIDES))
-live = sum(1 for g in GUIDES if g[2])
 
 html = f"""<!DOCTYPE html>
 <html lang="zh-Hant">
@@ -82,7 +81,7 @@ html = f"""<!DOCTYPE html>
 </head>
 <body>
   <div class="wrap">
-    <div class="top"><b>往生折紙教學</b><span>已上線 {live} 項・製作中 {len(GUIDES) - live} 項</span></div>
+    <div class="top"><b>往生折紙教學</b></div>
     <header class="hero">
       <img class="wordmark" src="assets/wordmark.svg" alt="ORIGAMI">
       <h1>往生折紙教學</h1>
