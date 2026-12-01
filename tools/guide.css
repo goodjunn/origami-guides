@@ -20,7 +20,7 @@ header.intro h1 { font-family: var(--serif); font-weight: 500; margin: 0; font-s
 .materials dd { margin: 0; font-size: 15.5px; }
 /* 關鍵提醒、步驟備註、重複標籤：輔助色的淺底色 */
 .key { margin: 24px 0 0; padding: 16px 20px 16px 18px; background: var(--second-lt); border-radius: 0 6px 6px 0;
-       border-left: 3px solid var(--accent);   /* 全頁唯一的重點提醒：左側重點色直條 */
+       border: 1px solid var(--accent); border-left-width: 3px;   /* 全頁唯一的重點提醒：重點色 1px 外框＋左側 3px 直條 */
        display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap; }
 .key span, .note span { flex: none; font-size: 13px; letter-spacing: .2em; font-weight: 500; color: var(--accent-d); }
 .key p { margin: 0; font-size: 16px; flex: 1 1 260px; }
