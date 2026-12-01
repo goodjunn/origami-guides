@@ -83,7 +83,7 @@ html = f"""<!DOCTYPE html>
       <div class="key"><span>關鍵</span><p>{C.KEY}</p></div>
     </header>
 
-    <div class="steps-head"><h2>步驟</h2><p>{STEPS_NOTE}</p></div>
+    <div class="steps-head"><h2>開始折</h2><p>{STEPS_NOTE}</p></div>
     <main class="steps">
 {chr(10).join(cards)}
     </main>
