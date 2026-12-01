@@ -1,26 +1,24 @@
 /* 往生折紙教學 · 首頁樣式（版面 A）
-   原則：留白多、主體單純、只用「蓮葉綠」與「陶土」兩個低彩度色，其餘都是紙與墨的中性色。 */
+   色彩只有兩個色相：蓮葉綠（主色）與陶土（輔助色），其餘是紙與墨的中性色。 */
+@font-face { font-family: "Cream"; src: url("assets/fonts/creamfont-subset.woff2") format("woff2"); font-display: swap; }
 :root {
-  /* 中性色：紙與墨 */
-  --paper:   #F4EFE4;   /* 紙色，頁面底 */
-  --paper-2: #ECE6D8;   /* 紙影，區塊、卡片底 */
-  --line:    #DDD5C4;   /* 分隔線 */
-  --ink:     #3B342D;   /* 墨，標題與內文 */
-  --ink-2:   #6B6256;   /* 淡墨，次要文字（在紙色上 5.3:1） */
+  /* 中性色：紙與墨。卡片只在紙色上加亮、加深 10% 做同色階變化 */
+  --paper:    #F4EFE4;   /* 紙色，頁面底，也是卡片的基準色 */
+  --paper-lt: #FFFAEE;   /* 基準色亮度 +10%（HSB 明度到 100%） */
+  --paper-dk: #DAD6CC;   /* 基準色亮度 −10% */
+  --line:     #DDD5C4;
+  --ink:      #3B342D;   /* 墨：標題與內文 */
+  --ink-2:    #5F574C;   /* 淡墨：次要文字 */
 
-  /* 主色：蓮葉綠（低彩度、中明度） */
-  --leaf:    #6F8566;   /* 圖形、字標、按鈕底 */
-  --leaf-d:  #4F6449;   /* 文字連結、按下狀態（在紙色上 5.6:1） */
-  --leaf-t:  #E1E7D8;   /* 卡片底色：葉綠淡染 */
+  /* 主色：蓮葉綠 */
+  --leaf:     #6F8566;   /* 字標、圖形 */
+  --leaf-d:   #4F6449;   /* 文字用 */
+  /* 輔助色：陶土 */
+  --clay:     #B8735C;   /* 圖形 */
+  --clay-d:   #874A38;   /* 文字用：「即將推出」等狀態（在最深的卡片底上 4.7:1） */
 
-  /* 輔色：陶土（只用在提示與重點，面積小） */
-  --clay:    #B8735C;
-  --clay-d:  #8F4F3C;   /* 文字用（在紙色上 5.2:1） */
-  --clay-t:  #EDDFD3;   /* 卡片底色：陶土淡染 */
-
-  --serif: "Noto Serif TC", "Songti TC", "Noto Serif CJK TC", serif;
+  --serif: "Cream", "Songti TC", "Noto Serif CJK TC", serif;
   --sans:  "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
-  --radius: 22px;
 }
 
 * { box-sizing: border-box; }
@@ -36,61 +34,57 @@ body {
 a { color: inherit; }
 .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 
-/* ── 頂部 ── */
 .top { padding: 28px 0 0; display: flex; justify-content: space-between; align-items: center;
        font-size: 13px; letter-spacing: .14em; color: var(--ink-2); }
-.top b { font-family: var(--serif); font-weight: 600; font-size: 15px; letter-spacing: .2em; color: var(--ink); }
+.top b { font-family: var(--serif); font-weight: 400; font-size: 16px; letter-spacing: .2em; color: var(--ink); }
 
 .hero { padding: 72px 0 56px; text-align: center; }
 .hero .wordmark { width: min(420px, 78%); height: auto; display: block; margin: 0 auto 36px; }
-.hero h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(28px, 5vw, 40px); letter-spacing: .22em;
+.hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 5.2vw, 44px); letter-spacing: .22em;
            margin: 0 0 14px; padding-left: .22em; }
 .hero p { margin: 0 auto; max-width: 32em; color: var(--ink-2); font-size: 16px; text-wrap: balance; }
 
-/* ── 卡片（共用） ── */
+/* ── 卡片牆：無間距、無圓角，像一整面磚牆 ── */
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
 .card {
   position: relative; display: flex; flex-direction: column; text-decoration: none; color: inherit;
-  background: var(--paper-2); border-radius: var(--radius); padding: 18px 20px 22px; min-height: 340px;
-  transition: transform .2s ease, box-shadow .2s ease;
+  aspect-ratio: 1 / 1.1; padding: 18px 20px 22px; border-radius: 0;
+  background: var(--d);                 /* --d、--m 由 HTML 行內指定：桌機三欄、手機兩欄各自錯開明暗 */
 }
-.card.leaf { background: var(--leaf-t); }
-.card.clay { background: var(--clay-t); }
-.card:hover, .card:focus-visible { transform: translateY(-4px); box-shadow: 0 14px 28px -18px rgba(59,52,45,.45); }
-.card:focus-visible { outline: 2px solid var(--leaf-d); outline-offset: 3px; }
+a.card:hover, a.card:focus-visible { box-shadow: inset 0 0 0 1.5px var(--ink); }
+a.card:focus-visible { outline: 2px solid var(--leaf-d); outline-offset: -4px; }
 
-/* 左上角的前往箭頭 */
+/* 上排：左上是狀態（步驟數／即將推出），右上是前往箭頭 */
+.row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.tag { font-size: 14px; letter-spacing: .1em; color: var(--ink-2); line-height: 38px; }
+.tag.soon { color: var(--clay-d); }
 .go {
   width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid var(--ink); display: grid; place-items: center;
-  flex: none; transition: background .2s, color .2s, border-color .2s;
+  flex: none; transition: background .2s, color .2s;
 }
 .go svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.card:hover .go, .card:focus-visible .go { background: var(--ink); color: var(--paper); }
-.card.soon .go { border-color: var(--ink-2); color: var(--ink-2); border-style: dashed; }
-.card.soon:hover .go { background: transparent; color: var(--ink-2); }
+a.card:hover .go, a.card:focus-visible .go { background: var(--ink); color: var(--paper); }
+.card.soon .go { border: 1.5px dashed var(--ink-2); color: var(--ink-2); }
 
-.art { flex: 1; display: grid; place-items: center; padding: 8px 0 14px; min-height: 0; }
-.art img, .art svg { max-width: 78%; max-height: 190px; width: auto; height: auto; filter: drop-shadow(0 10px 8px rgba(59,52,45,.18)); }
-.art svg { filter: none; width: 150px; }
-.card h2 { font-family: var(--serif); font-weight: 600; font-size: 22px; letter-spacing: .12em; margin: 0; }
-.sub { margin: 4px 0 0; font-size: 13.5px; color: var(--ink-2); letter-spacing: .08em; }
-.sub.soon { color: var(--clay-d); }
+.art { flex: 1; display: grid; place-items: center; padding: 6px 0 14px; min-height: 0; }
+.art img, .art svg { max-width: 76%; max-height: 100%; width: auto; height: auto; }
+.art img { filter: drop-shadow(0 10px 8px rgba(59,52,45,.18)); }
+.art svg { width: 36%; min-width: 96px; }
+.card.soon .art > * { filter: grayscale(1); opacity: .78; }   /* 尚未推出：圖片灰階 */
+.card h2 { font-family: var(--serif); font-weight: 400; font-size: 24px; letter-spacing: .14em; margin: 0; }
 
 footer.site { margin: 80px 0 0; padding: 28px 0 44px; border-top: 1px solid var(--line); font-size: 13px;
               letter-spacing: .08em; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
 footer.site p { margin: 0; }
-@media (max-width: 640px) {
-  .hero { padding: 48px 0 36px; }
-  .card { min-height: 300px; padding: 14px 16px 18px; border-radius: 18px; }
-  .card h2 { font-size: 19px; }
-  .go { width: 34px; height: 34px; }
-}
-@media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
 
-/* 版面 A：等大方格牆。只有 1 項時仍維持一欄的寬度，不撐滿整排 */
-.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-.coming { margin: 28px 0 0; text-align: center; font-size: 14px; letter-spacing: .08em; color: var(--ink-2); }
-@media (max-width: 860px) { .grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
-
-/* 教學不到 3 項時，卡片置中排列，避免只靠左一張 */
+/* 教學不到 3 項時，卡片置中排列 */
 .grid.few { display: flex; justify-content: center; }
 .grid.few .card { width: min(100%, 340px); }
+
+@media (max-width: 860px) { .grid { grid-template-columns: repeat(2, 1fr); } .card { background: var(--m); } }
+@media (max-width: 640px) {
+  .hero { padding: 48px 0 36px; }
+  .card { padding: 12px 14px 16px; }
+  .card h2 { font-size: 20px; }
+  .go { width: 34px; height: 34px; } .tag { font-size: 13px; line-height: 34px; }
+}

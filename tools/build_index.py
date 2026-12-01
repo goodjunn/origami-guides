@@ -4,30 +4,59 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from analytics import snippet, INDEX_TRACKING_JS
 from seo import SITE, HOME_META, head_tags
+from webfont import subset_for
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-# (資料夾, 標題, 步驟數, 去背封面圖檔名)　封面放在 guides/<資料夾>/ 底下，透明 WebP
+# (資料夾, 標題, 步驟數；None 表示製作中, 封面圖, 佔位圖)
+# 封面放在 guides/<資料夾>/cover.webp（透明背景、長邊 640px）；還沒有成品照的項目先用 ICON 的幾何佔位圖，
+# 等 cover.webp 放進去就會自動換成真正的成品圖。卡片順序就是首頁順序。
 GUIDES = [
-    ("lotus-shoe", "蓮花鞋", 11, "cover.webp"),
+    ("lotus-shoe", "蓮花鞋", 11, "lotus"),
+    ("lotus-18", "蓮花 18 張", None, "lotus"),
+    ("paper-shirt", "紙衣服", None, "shirt"),
+    ("paper-pants", "紙褲子", None, "pants"),
+    ("paper-skirt-long", "長裙", None, "skirt-long"),
+    ("paper-skirt-short", "短裙", None, "skirt-short"),
 ]
-COMING = "蓮花 18 張、紙衣服等教學製作中，陸續新增。"
 COPYRIGHT = "© 2026 Jüniuz Lab"
 DISCLAIMER = "圖解依宮廟朋友的經驗整理，實際請以所屬宮廟或師父為準。"
-TONES = ["leaf", "clay", ""]  # 卡片底色輪流：葉綠淡染、陶土淡染、紙影
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
-         '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@600&display=swap" rel="stylesheet">')
+         '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">')
 ARROW = '<span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span>'
+
+PETALS = "".join(f'<ellipse cx="0" cy="-30" rx="12" ry="27" transform="rotate({a})" fill="{c}"/>'
+                 for a, c in zip(range(0, 360, 45), ["#6F8566", "#8DA183"] * 4))
+ICON = {
+    "lotus": f'<svg viewBox="0 0 120 120" aria-hidden="true"><g transform="translate(60,62)">{PETALS}<circle r="9" fill="#EDDFD3"/></g></svg>',
+    "shirt": '<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M38 16 52 10Q60 22 68 10L82 16 110 38 97 58 84 49V108H36V49L23 58 10 38Z" fill="#B8735C"/><path d="M52 10Q60 22 68 10L64 8H56Z" fill="#8F4F3C"/></svg>',
+    "pants": '<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M34 10H86L93 108H66L60 50 54 108H27Z" fill="#B8735C"/><path d="M34 10H86V22H34Z" fill="#8F4F3C"/></svg>',
+    "skirt-long": '<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M46 8H74L96 112H24Z" fill="#B8735C"/><path d="M46 8H74L75.5 20H44.5Z" fill="#8F4F3C"/></svg>',
+    "skirt-short": '<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M42 30H78L100 84H20Z" fill="#B8735C"/><path d="M42 30H78L79.5 42H40.5Z" fill="#8F4F3C"/></svg>',
+}
+# 卡片底色只用紙色的亮／基準／暗三階，相鄰卡片不同階。桌機三欄與手機兩欄各算一次。
+TONES = ["var(--paper-lt)", "var(--paper)", "var(--paper-dk)"]
+tone = lambda i, cols: TONES[(i % cols + i // cols) % 3]
 
 CSS = open(os.path.join(ROOT, "tools", "home.css"), encoding="utf-8").read()
 
-items = "".join(f"""
-      <a class="card {TONES[i % 3]}" href="guides/{slug}/index.html" data-guide="{slug}">
-        {ARROW}
-        <div class="art"><img src="guides/{slug}/{fn}" alt="{title}成品" width="320" loading="lazy"></div>
-        <h2>{title}</h2>
-        <p class="sub">{n} 步</p>
-      </a>""" for i, (slug, title, n, fn) in enumerate(GUIDES))
+
+def card(i, slug, title, n, icon):
+    cover = os.path.join(ROOT, "guides", slug, "cover.webp")
+    art = (f'<img src="guides/{slug}/cover.webp" alt="{title}成品" width="320" loading="lazy">'
+           if os.path.exists(cover) else ICON[icon])
+    style = f'style="--d:{tone(i, 3)};--m:{tone(i, 2)}"'
+    if n:
+        return (f'\n      <a class="card" {style} href="guides/{slug}/index.html" data-guide="{slug}">\n'
+                f'        <div class="row"><span class="tag">{n} 步</span>{ARROW}</div>\n'
+                f'        <div class="art">{art}</div>\n        <h2>{title}</h2>\n      </a>')
+    return (f'\n      <div class="card soon" {style} aria-disabled="true">\n'
+            f'        <div class="row"><span class="tag soon">即將推出</span>{ARROW}</div>\n'
+            f'        <div class="art">{art}</div>\n        <h2>{title}</h2>\n      </div>')
+
+
+items = "".join(card(i, *g) for i, g in enumerate(GUIDES))
+live = sum(1 for g in GUIDES if g[2])
 
 html = f"""<!DOCTYPE html>
 <html lang="zh-Hant">
@@ -42,7 +71,7 @@ html = f"""<!DOCTYPE html>
 </head>
 <body>
   <div class="wrap">
-    <div class="top"><b>往生折紙教學</b><span>{len(GUIDES)} 項教學</span></div>
+    <div class="top"><b>往生折紙教學</b><span>已上線 {live} 項・製作中 {len(GUIDES) - live} 項</span></div>
     <header class="hero">
       <img class="wordmark" src="assets/wordmark.svg" alt="ORIGAMI">
       <h1>往生折紙教學</h1>
@@ -50,7 +79,6 @@ html = f"""<!DOCTYPE html>
     </header>
     <main class="grid{" few" if len(GUIDES) < 3 else ""}">{items}
     </main>
-    <p class="coming">{COMING}</p>
     <footer class="site"><p>{DISCLAIMER}</p><p>{COPYRIGHT}</p></footer>
   </div>
 {INDEX_TRACKING_JS}
@@ -61,9 +89,10 @@ html = f"""<!DOCTYPE html>
 out = os.path.join(ROOT, "index.html")
 open(out, "w", encoding="utf-8").write(html)
 print(out, os.path.getsize(out) // 1024, "KB")
+subset_for(html)
 
 # sitemap.xml：首頁與每篇教學頁（不收錄 PDF）
-urls = [SITE] + [f"{SITE}guides/{slug}/" for slug, *_ in GUIDES]
+urls = [SITE] + [f"{SITE}guides/{slug}/" for slug, _t, n, _i in GUIDES if n]
 sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
            + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls)
