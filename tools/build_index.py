@@ -42,7 +42,7 @@ CSS = css("theme", "home")
 
 
 # 標題旁的小標籤（規格），例如蓮花的張數
-BADGES = {"lotus-18": "18 張"}
+BADGES = {}   # 目前不使用；例如 {"lotus-18": "18 張"}
 
 
 def card(i, slug, title, n, icon):
