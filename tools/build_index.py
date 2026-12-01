@@ -81,7 +81,7 @@ html = f"""<!DOCTYPE html>
 </head>
 <body>
   <div class="wrap">
-    <div class="top"><b>往生折紙教學</b></div>
+    <div class="top"><a class="brand" href="./">紙引・手帖</a></div>
     <header class="hero">
       <img class="wordmark" src="assets/wordmark.svg" alt="ORIGAMI">
       <h1>往生折紙教學</h1>

@@ -1,20 +1,19 @@
-/* 往生折紙教學 · 首頁樣式（版面 A）
-   色彩只有兩個色相：蓮葉綠（主色）與陶土（輔助色），其餘是紙與墨的中性色。 */
+/* 紙引・手帖 · 首頁樣式（版面 A、色彩方案 A「和紙茶韻」）
+   主色焙茶暖棕、輔助色亞麻米沙、重點色枯山水陶紅；原色只用於大字與圖形，小字用調暗的「文字用」版本。 */
 :root {
-  /* 中性色：紙與墨。卡片只在紙色上加亮、加深 10% 做同色階變化 */
-  --paper:    #F4EFE4;   /* 紙色，頁面底，也是卡片的基準色 */
-  --paper-lt: #FFFAEE;   /* 基準色亮度 +10%（HSB 明度到 100%） */
-  --paper-dk: #DAD6CC;   /* 基準色亮度 −10% */
-  --line:     #DDD5C4;
-  --ink:      #3B342D;   /* 墨：標題與內文 */
-  --ink-2:    #5F574C;   /* 淡墨：次要文字 */
+  /* 中性色。卡片只在底色上加亮、加深 10% 做同色階變化 */
+  --paper:    #F7F5F0;   /* 底色・雁皮紙白，也是卡片的基準色 */
+  --paper-lt: #FFFDF8;   /* 基準色明度 +10% */
+  --paper-dk: #DEDCD7;   /* 基準色明度 −10% */
+  --line:     #DDDBD6;
+  --ink:      #3E3A36;   /* 內文・濃墨灰（10.3:1） */
+  --ink-2:    #5C5854;   /* 次要文字（在最深的卡片底上 4.5:1 以上） */
 
-  /* 主色：蓮葉綠 */
-  --leaf:     #6F8566;   /* 字標、圖形 */
-  --leaf-d:   #4F6449;   /* 文字用 */
-  /* 輔助色：陶土 */
-  --clay:     #B8735C;   /* 圖形 */
-  --clay-d:   #874A38;   /* 文字用：「即將推出」等狀態（在最深的卡片底上 4.7:1） */
+  --primary:   #8C7A6B;  /* 主色・焙茶暖棕：字標、大標題、圖形（3.8:1，不用於小字） */
+  --primary-d: #5F5447;  /* 主色・文字用 */
+  --second:    #D8CFC4;  /* 輔助色・亞麻米沙：區塊底色、標籤、分隔 */
+  --accent:    #B86B52;  /* 重點色・枯山水陶紅：箭頭、hover、進度條（3.7:1，不用於小字） */
+  --accent-d:  #814A3C;  /* 重點色・文字用：「即將推出」等狀態 */
 
   --serif: "source-han-serif-tc", "fz-shu-song-gb18030", "Noto Serif TC", serif;   /* Adobe Fonts 套件 rku1ksv；載入失敗時退回 Noto Serif TC（開源） */
   --sans:  "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
@@ -25,7 +24,7 @@ html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; color: var(--ink); font-family: var(--sans); line-height: 1.7;
   background-color: var(--paper);
-  /* 仿模造紙：細雜訊 + 極淡的橫向纖維，純 SVG 濾鏡、不用圖檔 */
+  /* 仿雁皮紙：細雜訊 + 極淡的橫向纖維，純 SVG 濾鏡、不用圖檔 */
   background-image:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .30 0 0 0 0 .22 0 0 0 .16 -.02'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .5' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .35 0 0 0 0 .25 0 0 0 .10 -.02'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
@@ -35,7 +34,7 @@ a { color: inherit; }
 
 .top { padding: 28px 0 0; display: flex; justify-content: space-between; align-items: center;
        font-size: 13px; letter-spacing: .14em; color: var(--ink-2); }
-.top b { font-family: var(--serif); font-weight: 500; font-size: 17px; letter-spacing: .2em; color: var(--ink); }
+.top .brand { font-family: var(--serif); font-weight: 500; font-size: 18px; letter-spacing: .24em; color: var(--primary-d); text-decoration: none; }
 
 .hero { padding: 72px 0 56px; text-align: center; }
 .hero .wordmark { width: min(420px, 78%); height: auto; display: block; margin: 0 auto 36px; }
@@ -46,23 +45,23 @@ a { color: inherit; }
 /* ── 卡片牆：無間距、無圓角，像一整面磚牆 ── */
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
 .card {
-  position: relative; display: flex; flex-direction: column; text-decoration: none; color: inherit;
+  position: relative; transition: box-shadow .2s; display: flex; flex-direction: column; text-decoration: none; color: inherit;
   aspect-ratio: 1 / 1.1; padding: 18px 20px 22px; border-radius: 0;
   background: var(--d);                 /* --d、--m 由 HTML 行內指定：桌機三欄、手機兩欄各自錯開明暗 */
 }
-a.card:hover, a.card:focus-visible { box-shadow: inset 0 0 0 1.5px var(--ink); }
-a.card:focus-visible { outline: 2px solid var(--leaf-d); outline-offset: -4px; }
+a.card:hover, a.card:focus-visible { box-shadow: inset 0 0 0 1.5px var(--accent); }   /* hover：重點色邊框 */
+a.card:focus-visible { outline: 2px solid var(--accent-d); outline-offset: -5px; }
 
 /* 上排：左上是狀態（步驟數／即將推出），右上是前往箭頭 */
 .row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
 .tag { font-size: 14px; letter-spacing: .1em; color: var(--ink-2); line-height: 38px; }
-.tag.soon { color: var(--clay-d); }
+.tag.soon { color: var(--accent-d); }
 .go {
   width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid var(--ink); display: grid; place-items: center;
-  flex: none; transition: background .2s, color .2s;
+  flex: none; transition: background .2s, color .2s, border-color .2s;
 }
 .go svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-a.card:hover .go, a.card:focus-visible .go { background: var(--ink); color: var(--paper); }
+a.card:hover .go, a.card:focus-visible .go { background: var(--accent); border-color: var(--accent); color: var(--paper-lt); }   /* hover：重點色箭頭 */
 .card.soon .go { border: 1.5px dashed var(--ink-2); color: var(--ink-2); }
 
 .art { flex: 1; display: grid; place-items: center; padding: 6px 0 14px; min-height: 0; }
