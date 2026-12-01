@@ -21,12 +21,21 @@
 <meta name="google-site-verification" content="3aVAuhxIKJBMMQ7MqWW7q2LMn6Ofbdxq_z2Zfqei2CI">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+<script>
+  (function(d) {
+    var config = {
+      kitId: 'rku1ksv',
+      scriptTimeout: 3000,
+      async: true
+    },
+    h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\bwf-loading\b/g,"")+" wf-inactive";},config.scriptTimeout),tk=d.createElement("script"),f=false,s=d.getElementsByTagName("script")[0],a;h.className+=" wf-loading";tk.src='https://use.typekit.net/'+config.kitId+'.js';tk.async=true;tk.onload=tk.onreadystatechange=function(){a=this.readyState;if(f||a&&a!="complete"&&a!="loaded")return;f=true;clearTimeout(t);try{Typekit.load(config)}catch(e){}};s.parentNode.insertBefore(tk,s)
+  })(document);
+</script>
 <!-- Analytics: Google Analytics + Microsoft Clarity + 滾動深度追蹤（共用檔案） -->
 <script src="analytics.js"></script>
 <style>
 /* 往生折紙教學 · 首頁樣式（版面 A）
    色彩只有兩個色相：蓮葉綠（主色）與陶土（輔助色），其餘是紙與墨的中性色。 */
-@font-face { font-family: "Cream"; src: url("assets/fonts/creamfont-subset.woff2") format("woff2"); font-display: swap; }
 :root {
   /* 中性色：紙與墨。卡片只在紙色上加亮、加深 10% 做同色階變化 */
   --paper:    #F4EFE4;   /* 紙色，頁面底，也是卡片的基準色 */
@@ -43,7 +52,7 @@
   --clay:     #B8735C;   /* 圖形 */
   --clay-d:   #874A38;   /* 文字用：「即將推出」等狀態（在最深的卡片底上 4.7:1） */
 
-  --serif: "Cream", "Noto Serif TC", "Songti TC", serif;   /* Cream 缺檔時退回 Noto Serif TC（開源） */
+  --serif: "fz-shu-song-gb18030", "Noto Serif TC", "Songti TC", serif;   /* Adobe Fonts 載入失敗時退回 Noto Serif TC（開源） */
   --sans:  "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
 }
 
@@ -62,7 +71,7 @@ a { color: inherit; }
 
 .top { padding: 28px 0 0; display: flex; justify-content: space-between; align-items: center;
        font-size: 13px; letter-spacing: .14em; color: var(--ink-2); }
-.top b { font-family: var(--serif); font-weight: 400; font-size: 16px; letter-spacing: .2em; color: var(--ink); }
+.top b { font-family: var(--serif); font-weight: 400; font-size: 17px; letter-spacing: .2em; color: var(--ink); }
 
 .hero { padding: 72px 0 56px; text-align: center; }
 .hero .wordmark { width: min(420px, 78%); height: auto; display: block; margin: 0 auto 36px; }
@@ -97,7 +106,7 @@ a.card:hover .go, a.card:focus-visible .go { background: var(--ink); color: var(
 .art img { filter: drop-shadow(0 10px 8px rgba(59,52,45,.18)); }
 .art svg { width: 36%; min-width: 96px; }
 .card.soon .art > * { filter: grayscale(1); opacity: .78; }   /* 尚未推出：圖片灰階 */
-.card h2 { font-family: var(--serif); font-weight: 400; font-size: 24px; letter-spacing: .14em; margin: 0; }
+.card h2 { font-family: var(--serif); font-weight: 400; font-size: 26px; letter-spacing: .14em; margin: 0; }
 
 footer.site { margin: 80px 0 0; padding: 28px 0 44px; border-top: 1px solid var(--line); font-size: 13px;
               letter-spacing: .08em; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
@@ -111,7 +120,7 @@ footer.site p { margin: 0; }
 @media (max-width: 640px) {
   .hero { padding: 48px 0 36px; }
   .card { padding: 12px 14px 16px; }
-  .card h2 { font-size: 20px; }
+  .card h2 { font-size: 22px; }
   .go { width: 34px; height: 34px; } .tag { font-size: 13px; line-height: 34px; }
 }
 </style>

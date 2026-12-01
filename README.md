@@ -26,7 +26,6 @@
     ├── build_index.py          # 產生首頁索引與 sitemap.xml
     ├── build_og.py             # 產生分享預覽圖 og/*.jpg
     ├── home.css                # 首頁樣式（色票、紙紋、卡片），build_index.py 會內嵌
-    ├── webfont.py              # 把凝書體 creamfont 裁成只含頁面用字的 woff2（原檔不在 repo）
     ├── cutout.py               # 成品照去背成透明圖（示意用，正式版建議手動去背）
     ├── make_wordmark.py        # 產生 assets/wordmark.svg（ORIGAMI 折紙字標）
     └── seo.py                  # 網址、首頁 META、<head> 的 SEO / OG 標籤
@@ -56,7 +55,7 @@ python3 tools/build_og.py
 
 每份 `content_<slug>.py` 都要有 `META`（搜尋結果的 title、description，以及 LINE / FB 分享用的 og 文案與預覽圖文字），首頁的 META 在 `tools/seo.py`。標題以「往生」開頭、用「折」字，不放品牌名。
 
-需求：Python 3 與 Pillow（`pip install pillow`）。首頁標題字型用到 creamfont 時另需 `pip install fonttools brotli`；找不到字型原檔會自動退回系統襯線字。PDF 使用系統的 Noto CJK 字型。
+需求：Python 3 與 Pillow（`pip install pillow`）。襯線字用 Adobe Fonts 套件 `rku1ksv`（fz-shu-song-gb18030），載入碼在 `tools/build_index.py`；套件的網域清單要包含 `goodjunn.github.io`。PDF 使用系統的 Noto CJK 字型。
 
 ## 分析追蹤
 

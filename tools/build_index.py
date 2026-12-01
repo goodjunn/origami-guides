@@ -4,7 +4,6 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from analytics import snippet, INDEX_TRACKING_JS
 from seo import SITE, HOME_META, head_tags
-from webfont import subset_for
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -21,6 +20,17 @@ GUIDES = [
 ]
 COPYRIGHT = "© 2026 Jüniuz Lab"
 DISCLAIMER = "圖解依宮廟朋友的經驗整理，實際請以所屬宮廟或師父為準。"
+# Adobe Fonts（Typekit）套件 rku1ksv：襯線字 fz-shu-song-gb18030。套件設為動態子集，必須用 JS 載入碼。
+ADOBE_FONTS = """<script>
+  (function(d) {
+    var config = {
+      kitId: 'rku1ksv',
+      scriptTimeout: 3000,
+      async: true
+    },
+    h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\\bwf-loading\\b/g,"")+" wf-inactive";},config.scriptTimeout),tk=d.createElement("script"),f=false,s=d.getElementsByTagName("script")[0],a;h.className+=" wf-loading";tk.src='https://use.typekit.net/'+config.kitId+'.js';tk.async=true;tk.onload=tk.onreadystatechange=function(){a=this.readyState;if(f||a&&a!="complete"&&a!="loaded")return;f=true;clearTimeout(t);try{Typekit.load(config)}catch(e){}};s.parentNode.insertBefore(tk,s)
+  })(document);
+</script>"""
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
          '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">')
 ARROW = '<span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span>'
@@ -65,6 +75,7 @@ html = f"""<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {head_tags(HOME_META, "", "website")}
 {FONTS}
+{ADOBE_FONTS}
 {snippet()}
 <style>
 {CSS}</style>
@@ -89,7 +100,6 @@ html = f"""<!DOCTYPE html>
 out = os.path.join(ROOT, "index.html")
 open(out, "w", encoding="utf-8").write(html)
 print(out, os.path.getsize(out) // 1024, "KB")
-subset_for(html)
 
 # sitemap.xml：首頁與每篇教學頁（不收錄 PDF）
 urls = [SITE] + [f"{SITE}guides/{slug}/" for slug, _t, n, _i in GUIDES if n]
