@@ -50,6 +50,7 @@
   --second:    #D8CFC4;  /* 輔助色・亞麻米沙：標籤、分隔、強調區塊 */
   --second-lt: #EDE9E4;  /* 輔助色淡化：提醒與備註區塊的淺底色 */
   --accent:    #B86B52;  /* 重點色・枯山水陶紅：箭頭、hover、進度條（3.7:1，不用於小字） */
+  --accent-lt: #F4E7E3;  /* 重點色淡化：小標籤的淺底色 */
   --accent-d:  #814A3C;  /* 重點色・文字用：「即將推出」等狀態 */
 
   --serif: "source-han-serif-tc", "fz-shu-song-gb18030", "Noto Serif TC", serif;   /* Adobe Fonts 套件 rku1ksv；載入失敗時退回 Noto Serif TC（開源） */
@@ -119,7 +120,7 @@ figcaption { padding: 16px 18px 20px; }
 figcaption h2 { font-family: var(--serif); font-size: 21px; font-weight: 500; margin: 0 0 6px; letter-spacing: .08em; }
 figcaption p { margin: 0; font-size: 16px; line-height: 1.7; color: var(--ink-2); }
 .rep { display: inline-block; margin-left: 10px; padding: 2px 10px 3px; font-family: var(--sans); font-size: 13px;
-       letter-spacing: .06em; color: var(--ink-2); background: var(--second-lt); vertical-align: 3px; border-radius: 999px; }
+       letter-spacing: .06em; color: var(--accent-d); background: var(--accent-lt); vertical-align: 3px; border-radius: 999px; }   /* 重複動作標籤：重點色淺底 */
 .note { margin: 12px 0 0; padding: 10px 14px; background: var(--second-lt); border-radius: 4px; display: flex; gap: 10px; align-items: baseline; }
 .note p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink); }
 

@@ -15,6 +15,7 @@
   --second:    #D8CFC4;  /* 輔助色・亞麻米沙：標籤、分隔、強調區塊 */
   --second-lt: #EDE9E4;  /* 輔助色淡化：提醒與備註區塊的淺底色 */
   --accent:    #B86B52;  /* 重點色・枯山水陶紅：箭頭、hover、進度條（3.7:1，不用於小字） */
+  --accent-lt: #F4E7E3;  /* 重點色淡化：小標籤的淺底色 */
   --accent-d:  #814A3C;  /* 重點色・文字用：「即將推出」等狀態 */
 
   --serif: "source-han-serif-tc", "fz-shu-song-gb18030", "Noto Serif TC", serif;   /* Adobe Fonts 套件 rku1ksv；載入失敗時退回 Noto Serif TC（開源） */
