@@ -9,6 +9,8 @@
 .about main h2 { font-family: var(--serif); font-weight: 500; font-size: 18px; letter-spacing: .16em; margin: 0; color: var(--primary-d); line-height: 1.8; }
 .about main p { margin: 0 0 12px; font-size: 16.5px; line-height: 1.9; max-width: 34em; }
 .about main p:last-child { margin-bottom: 0; }
+.about .contact { color: var(--ink); text-decoration: none; border-bottom: 1.5px solid var(--accent); padding-bottom: 2px; }
+.about .contact:hover { color: var(--accent-d); }
 
 @media (max-width: 640px) {
   .about header.intro { padding: 48px 0 28px; }
