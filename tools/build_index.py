@@ -20,7 +20,7 @@ GUIDES = [
 ]
 COPYRIGHT = "© 2026 Jüniuz Lab"
 DISCLAIMER = "圖解依宮廟朋友的經驗整理，實際請以所屬宮廟或師父為準。"
-# Adobe Fonts（Typekit）套件 rku1ksv：襯線字 fz-shu-song-gb18030。套件設為動態子集，必須用 JS 載入碼。
+# Adobe Fonts（Typekit）套件 rku1ksv：source-han-serif-tc（思源宋體，400/500/600/700）與 fz-shu-song-gb18030。套件設為動態子集，必須用 JS 載入碼。
 ADOBE_FONTS = """<script>
   (function(d) {
     var config = {
