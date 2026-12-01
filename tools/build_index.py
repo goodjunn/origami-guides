@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """產生首頁索引：python3 tools/build_index.py　新增教學時只要在 GUIDES 追加一筆。"""
-import os, sys
+import importlib, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from analytics import snippet, INDEX_TRACKING_JS
 from seo import SITE, HOME_META, head_tags
@@ -39,6 +39,9 @@ CSS = css("theme", "home")
 
 
 def card(i, slug, title, n, icon):
+    if n:  # 已上線：標題與步數以教學內容檔為準
+        C = importlib.import_module("content_" + slug.replace("-", "_"))
+        title, n = C.TITLE, len(C.STEPS)
     cover = os.path.join(ROOT, "guides", slug, "cover.webp")
     art = (f'<img src="guides/{slug}/cover.webp" alt="{title}成品" width="320" loading="lazy">'
            if os.path.exists(cover) else ICON[icon])

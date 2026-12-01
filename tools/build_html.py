@@ -52,6 +52,9 @@ for i, (title, desc) in enumerate(C.STEPS, 1):
         </figcaption>
       </figure>""")
 
+rows = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in getattr(C, "MATERIALS", []) if v)
+materials = f'\n      <section class="materials"><h2>準備材料</h2><dl>{rows}</dl></section>' if rows else ""
+
 html = f"""<!DOCTYPE html>
 <html lang="zh-Hant" data-guide="{C.SLUG}">
 <head>
@@ -68,9 +71,9 @@ html = f"""<!DOCTYPE html>
   <div class="wrap guide">
     <div class="top"><a class="brand" href="../../">紙引・手帖</a><a class="back" href="../../">← 全部教學</a></div>
     <header class="intro">
-      <p class="eyebrow">{C.EYEBROW}</p>
-      <h1>{C.TITLE}　<em>{C.TITLE_SUFFIX}</em></h1>
-      <p class="lede">{C.LEDE}</p>
+      <p class="count">{len(C.STEPS)} 步</p>
+      <h1>{C.TITLE}</h1>
+      <p class="lede">{C.LEDE}</p>{materials}
       <div class="key"><span>關鍵</span><p>{C.KEY}</p></div>
     </header>
 

@@ -77,41 +77,48 @@ footer.site { margin: 80px 0 0; padding: 28px 0 44px; border-top: 1px solid var(
 footer.site p { margin: 0; }
 
 /* 紙引・手帖 · 教學頁樣式。色票與共用元素在 theme.css。
-   原則：照片是主角，框線與色塊都退到背景；重點色只用在照片上的箭頭、步驟中的強調字。 */
+   原則：照片是主角，框線與色塊都退到背景；重點色用在步驟編號、步數、照片上的箭頭與強調字。 */
 .wrap.guide { max-width: 1240px; }
 .top .back { text-decoration: none; color: var(--ink-2); font-size: 14px; letter-spacing: .1em; }
 .top .back:hover { color: var(--accent-d); }
 
 header.intro { padding: 56px 0 36px; border-bottom: 1px solid var(--line); margin-bottom: 40px; }
-.eyebrow { font-size: 13.5px; letter-spacing: .28em; color: var(--accent-d); margin: 0 0 14px; }
+.count { font-size: 15px; letter-spacing: .16em; color: var(--accent-d); margin: 0 0 8px; }   /* 步數：重點色（文字用） */
 header.intro h1 { font-family: var(--serif); font-weight: 500; margin: 0; font-size: clamp(30px, 5.2vw, 44px);
                   letter-spacing: .14em; line-height: 1.25; }
-header.intro h1 em { font-style: normal; color: var(--primary); }
 .lede { margin: 14px 0 0; font-size: 16.5px; color: var(--ink-2); max-width: 40em; }
 
+/* 準備材料：標題下方的規格表，項目名稱用重點色 */
+.materials { margin: 26px 0 0; }
+.materials h2 { font-family: var(--serif); font-weight: 500; font-size: 17px; letter-spacing: .16em; margin: 0 0 8px; }
+.materials dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 32px;
+                border-top: 1px solid var(--line); }
+.materials div { display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.materials dt { flex: none; width: 3em; font-size: 14px; letter-spacing: .14em; color: var(--accent-d); }
+.materials dd { margin: 0; font-size: 15.5px; }
 /* 關鍵提醒、步驟備註：輔助色（亞麻米沙）色塊 */
-.key { margin: 24px 0 0; padding: 16px 20px; background: var(--second);
+.key { margin: 24px 0 0; padding: 16px 20px; background: var(--second); border-radius: 6px;
        display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap; }
 .key span, .note span { flex: none; font-size: 13px; letter-spacing: .2em; font-weight: 500; color: var(--accent-d); }
 .key p { margin: 0; font-size: 16px; flex: 1 1 260px; }
 .key b, .note b { color: var(--accent-d); font-weight: 500; }
 
-/* 步驟：方角卡片，底色用底色的亮階 */
+/* 步驟：圓角卡片，底色用底色的亮階 */
 .steps { display: grid; gap: 40px 28px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
-.step { margin: 0; background: var(--paper-lt); border: 1px solid var(--line); }
+.step { margin: 0; background: var(--paper-lt); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
 .shot { position: relative; aspect-ratio: 1 / 1; background: var(--paper-dk); }
 .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .ann { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .seal { position: absolute; top: 12px; left: 12px; width: 44px; height: 44px; display: grid; place-items: center;
-        background: var(--primary); color: var(--paper-lt); }
+        background: var(--accent); color: #FFF; border-radius: 4px; }   /* 步驟編號：重點色 */
 .seal b { font-family: var(--serif); font-weight: 600; font-size: 22px; font-variant-numeric: tabular-nums; line-height: 1; }
 
 figcaption { padding: 16px 18px 20px; }
 figcaption h2 { font-family: var(--serif); font-size: 21px; font-weight: 500; margin: 0 0 6px; letter-spacing: .08em; }
 figcaption p { margin: 0; font-size: 16px; line-height: 1.7; color: var(--ink-2); }
 .rep { display: inline-block; margin-left: 10px; padding: 2px 10px 3px; font-family: var(--sans); font-size: 13px;
-       letter-spacing: .06em; color: var(--ink-2); background: var(--second); vertical-align: 3px; }
-.note { margin: 12px 0 0; padding: 10px 14px; background: var(--second); display: flex; gap: 10px; align-items: baseline; }
+       letter-spacing: .06em; color: var(--ink-2); background: var(--second); vertical-align: 3px; border-radius: 999px; }
+.note { margin: 12px 0 0; padding: 10px 14px; background: var(--second); border-radius: 4px; display: flex; gap: 10px; align-items: baseline; }
 .note p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink); }
 
 footer.remind { margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--line); display: flex; gap: 14px;
@@ -133,9 +140,10 @@ footer.site { margin-top: 40px; }
   <div class="wrap guide">
     <div class="top"><a class="brand" href="../../">紙引・手帖</a><a class="back" href="../../">← 全部教學</a></div>
     <header class="intro">
-      <p class="eyebrow">大悲咒蓮花紙・手摺</p>
-      <h1>摺蓮花鞋　<em>十一步</em></h1>
-      <p class="lede">材料為單面印刷的小張正方形大悲咒蓮花紙。每一步的照片就是該步完成後的樣子。</p>
+      <p class="count">11 步</p>
+      <h1>蓮花鞋</h1>
+      <p class="lede">每一步的照片，就是該步完成後的樣子。</p>
+      <section class="materials"><h2>準備材料</h2><dl><div><dt>紙張</dt><dd>正方形、單面印刷的蓮花紙。喪事期間用印有「極樂世界」的蓮花紙，本教學照片以大悲咒蓮花紙示範。</dd></div><div><dt>張數</dt><dd>每隻 1 張，一雙 2 張。</dd></div></dl></section>
       <div class="key"><span>關鍵</span><p>目標是完成時<b>鞋頭的蓮花朝外</b>。所以第一步要把印面（有紅色蓮花那面）朝上，之後全程保持印面在外側。</p></div>
     </header>
 
@@ -258,7 +266,7 @@ footer.site { margin-top: 40px; }
       </figure>
     </main>
 
-    <footer class="remind"><span>提醒</span><p>紙張薄，每折都先用指甲壓實，折線才會挺；最後撐開時力道放輕。鞋子多為成對，同一流程再摺一隻即可。</p></footer>
+    <footer class="remind"><span>提醒</span><p>紙張薄，每折都先用指甲壓實，折線才會挺；最後撐開時力道放輕。</p></footer>
     <footer class="site"><p>© 2026 Jüniuz Lab. All rights reserved.</p></footer>
   </div>
 <script>
