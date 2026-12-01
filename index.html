@@ -34,7 +34,8 @@
 <!-- Analytics: Google Analytics + Microsoft Clarity + 滾動深度追蹤（共用檔案） -->
 <script src="analytics.js"></script>
 <style>
-/* 紙引・手帖 · 首頁樣式（版面 A、色彩方案 A「和紙茶韻」）
+/* 紙引・手帖 · 全站共用樣式（色彩方案 A「和紙茶韻」）：色票、紙紋、頂部品牌列、頁尾。
+   首頁另加 home.css，教學頁另加 guide.css。
    主色焙茶暖棕、輔助色亞麻米沙、重點色枯山水陶紅；原色只用於大字與圖形，小字用調暗的「文字用」版本。 */
 :root {
   /* 中性色。卡片只在底色上加亮、加深 10% 做同色階變化 */
@@ -72,6 +73,12 @@ a { color: inherit; }
        font-size: 13px; letter-spacing: .14em; color: var(--ink-2); }
 .top .brand { font-family: var(--serif); font-weight: 500; font-size: 18px; letter-spacing: .24em; color: var(--primary-d); text-decoration: none; }
 
+footer.site { margin: 80px 0 0; padding: 28px 0 44px; border-top: 1px solid var(--line); font-size: 13px;
+              letter-spacing: .08em; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+footer.site p { margin: 0; }
+
+/* 紙引・手帖 · 首頁樣式（版面 A）：主視覺與卡片牆。色票與共用元素在 theme.css。 */
+
 .hero { padding: 72px 0 56px; text-align: center; }
 .hero .wordmark { width: min(420px, 78%); height: auto; display: block; margin: 0 auto 36px; }
 .hero h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(30px, 5.2vw, 44px); letter-spacing: .22em;
@@ -106,10 +113,6 @@ a.card:hover .go, a.card:focus-visible .go { background: var(--accent); border-c
 .art svg { width: 36%; min-width: 96px; }
 .card.soon .art > * { filter: grayscale(1); opacity: .78; }   /* 尚未推出：圖片灰階 */
 .card h2 { font-family: var(--serif); font-weight: 500; font-size: 24px; letter-spacing: .14em; margin: 0; }
-
-footer.site { margin: 80px 0 0; padding: 28px 0 44px; border-top: 1px solid var(--line); font-size: 13px;
-              letter-spacing: .08em; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
-footer.site p { margin: 0; }
 
 /* 教學不到 3 項時，卡片置中排列 */
 .grid.few { display: flex; justify-content: center; }
@@ -164,7 +167,7 @@ footer.site p { margin: 0; }
         <h2>短裙</h2>
       </div>
     </main>
-    <footer class="site"><p>圖解依宮廟朋友的經驗整理，實際請以所屬宮廟或師父為準。</p><p>© 2026 Jüniuz Lab</p></footer>
+    <footer class="site"><p>© 2026 Jüniuz Lab</p></footer>
   </div>
 <script>
 (function () {

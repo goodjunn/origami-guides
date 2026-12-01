@@ -1,0 +1,51 @@
+/* 紙引・手帖 · 教學頁樣式。色票與共用元素在 theme.css。
+   原則：照片是主角，框線與色塊都退到背景；重點色只用在照片上的箭頭、步驟中的強調字。 */
+.wrap.guide { max-width: 1240px; }
+.top .back { text-decoration: none; color: var(--ink-2); font-size: 14px; letter-spacing: .1em; }
+.top .back:hover { color: var(--accent-d); }
+
+header.intro { padding: 56px 0 36px; border-bottom: 1px solid var(--line); margin-bottom: 40px; }
+.eyebrow { font-size: 13.5px; letter-spacing: .28em; color: var(--accent-d); margin: 0 0 14px; }
+header.intro h1 { font-family: var(--serif); font-weight: 500; margin: 0; font-size: clamp(30px, 5.2vw, 44px);
+                  letter-spacing: .14em; line-height: 1.25; }
+header.intro h1 em { font-style: normal; color: var(--primary); }
+.lede { margin: 14px 0 0; font-size: 16.5px; color: var(--ink-2); max-width: 40em; }
+
+/* 關鍵提醒、步驟備註：輔助色（亞麻米沙）色塊 */
+.key { margin: 24px 0 0; padding: 16px 20px; background: var(--second);
+       display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap; }
+.key span, .note span { flex: none; font-size: 13px; letter-spacing: .2em; font-weight: 500; color: var(--accent-d); }
+.key p { margin: 0; font-size: 16px; flex: 1 1 260px; }
+.key b, .note b { color: var(--accent-d); font-weight: 500; }
+
+/* 步驟：方角卡片，底色用底色的亮階 */
+.steps { display: grid; gap: 40px 28px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.step { margin: 0; background: var(--paper-lt); border: 1px solid var(--line); }
+.shot { position: relative; aspect-ratio: 1 / 1; background: var(--paper-dk); }
+.shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ann { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.seal { position: absolute; top: 12px; left: 12px; width: 44px; height: 44px; display: grid; place-items: center;
+        background: var(--primary); color: var(--paper-lt); }
+.seal b { font-family: var(--serif); font-weight: 600; font-size: 22px; font-variant-numeric: tabular-nums; line-height: 1; }
+
+figcaption { padding: 16px 18px 20px; }
+figcaption h2 { font-family: var(--serif); font-size: 21px; font-weight: 500; margin: 0 0 6px; letter-spacing: .08em; }
+figcaption p { margin: 0; font-size: 16px; line-height: 1.7; color: var(--ink-2); }
+.rep { display: inline-block; margin-left: 10px; padding: 2px 10px 3px; font-family: var(--sans); font-size: 13px;
+       letter-spacing: .06em; color: var(--ink-2); background: var(--second); vertical-align: 3px; }
+.note { margin: 12px 0 0; padding: 10px 14px; background: var(--second); display: flex; gap: 10px; align-items: baseline; }
+.note p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink); }
+
+footer.remind { margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--line); display: flex; gap: 14px;
+                align-items: baseline; flex-wrap: wrap; font-size: 15px; color: var(--ink-2); }
+footer.remind span { color: var(--accent-d); letter-spacing: .2em; font-size: 13px; }
+footer.remind p { margin: 0; }
+footer.site { margin-top: 40px; }
+
+@media print {
+  body { background: #fff; }
+  .top, footer.site { display: none; }
+  .wrap.guide { padding: 0; max-width: none; }
+  .steps { grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .step { break-inside: avoid; }
+}

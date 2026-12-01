@@ -4,6 +4,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from analytics import snippet, INDEX_TRACKING_JS
 from seo import SITE, HOME_META, head_tags
+from theme import ADOBE_FONTS, FONTS, css
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -19,20 +20,6 @@ GUIDES = [
     ("paper-skirt-short", "短裙", None, "skirt-short"),
 ]
 COPYRIGHT = "© 2026 Jüniuz Lab"
-DISCLAIMER = "圖解依宮廟朋友的經驗整理，實際請以所屬宮廟或師父為準。"
-# Adobe Fonts（Typekit）套件 rku1ksv：source-han-serif-tc（思源宋體，400/500/600/700）與 fz-shu-song-gb18030。套件設為動態子集，必須用 JS 載入碼。
-ADOBE_FONTS = """<script>
-  (function(d) {
-    var config = {
-      kitId: 'rku1ksv',
-      scriptTimeout: 3000,
-      async: true
-    },
-    h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\\bwf-loading\\b/g,"")+" wf-inactive";},config.scriptTimeout),tk=d.createElement("script"),f=false,s=d.getElementsByTagName("script")[0],a;h.className+=" wf-loading";tk.src='https://use.typekit.net/'+config.kitId+'.js';tk.async=true;tk.onload=tk.onreadystatechange=function(){a=this.readyState;if(f||a&&a!="complete"&&a!="loaded")return;f=true;clearTimeout(t);try{Typekit.load(config)}catch(e){}};s.parentNode.insertBefore(tk,s)
-  })(document);
-</script>"""
-FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
-         '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">')
 ARROW = '<span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span>'
 
 PETALS = "".join(f'<ellipse cx="0" cy="-30" rx="12" ry="27" transform="rotate({a})" fill="{c}"/>'
@@ -48,7 +35,7 @@ ICON = {
 TONES = ["var(--paper-lt)", "var(--paper)", "var(--paper-dk)"]
 tone = lambda i, cols: TONES[(i % cols + i // cols) % 3]
 
-CSS = open(os.path.join(ROOT, "tools", "home.css"), encoding="utf-8").read()
+CSS = css("theme", "home")
 
 
 def card(i, slug, title, n, icon):
@@ -89,7 +76,7 @@ html = f"""<!DOCTYPE html>
     </header>
     <main class="grid{" few" if len(GUIDES) < 3 else ""}">{items}
     </main>
-    <footer class="site"><p>{DISCLAIMER}</p><p>{COPYRIGHT}</p></footer>
+    <footer class="site"><p>{COPYRIGHT}</p></footer>
   </div>
 {INDEX_TRACKING_JS}
 </body>

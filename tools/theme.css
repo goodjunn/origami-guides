@@ -1,0 +1,42 @@
+/* 紙引・手帖 · 全站共用樣式（色彩方案 A「和紙茶韻」）：色票、紙紋、頂部品牌列、頁尾。
+   首頁另加 home.css，教學頁另加 guide.css。
+   主色焙茶暖棕、輔助色亞麻米沙、重點色枯山水陶紅；原色只用於大字與圖形，小字用調暗的「文字用」版本。 */
+:root {
+  /* 中性色。卡片只在底色上加亮、加深 10% 做同色階變化 */
+  --paper:    #F7F5F0;   /* 底色・雁皮紙白，也是卡片的基準色 */
+  --paper-lt: #FFFDF8;   /* 基準色明度 +10% */
+  --paper-dk: #DEDCD7;   /* 基準色明度 −10% */
+  --line:     #DDDBD6;
+  --ink:      #3E3A36;   /* 內文・濃墨灰（10.3:1） */
+  --ink-2:    #5C5854;   /* 次要文字（在最深的卡片底上 4.5:1 以上） */
+
+  --primary:   #8C7A6B;  /* 主色・焙茶暖棕：字標、大標題、圖形（3.8:1，不用於小字） */
+  --primary-d: #5F5447;  /* 主色・文字用 */
+  --second:    #D8CFC4;  /* 輔助色・亞麻米沙：區塊底色、標籤、分隔 */
+  --accent:    #B86B52;  /* 重點色・枯山水陶紅：箭頭、hover、進度條（3.7:1，不用於小字） */
+  --accent-d:  #814A3C;  /* 重點色・文字用：「即將推出」等狀態 */
+
+  --serif: "source-han-serif-tc", "fz-shu-song-gb18030", "Noto Serif TC", serif;   /* Adobe Fonts 套件 rku1ksv；載入失敗時退回 Noto Serif TC（開源） */
+  --sans:  "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; color: var(--ink); font-family: var(--sans); line-height: 1.7;
+  background-color: var(--paper);
+  /* 仿雁皮紙：細雜訊 + 極淡的橫向纖維，純 SVG 濾鏡、不用圖檔 */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .30 0 0 0 0 .22 0 0 0 .16 -.02'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .5' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .35 0 0 0 0 .25 0 0 0 .10 -.02'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+}
+a { color: inherit; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+.top { padding: 28px 0 0; display: flex; justify-content: space-between; align-items: center;
+       font-size: 13px; letter-spacing: .14em; color: var(--ink-2); }
+.top .brand { font-family: var(--serif); font-weight: 500; font-size: 18px; letter-spacing: .24em; color: var(--primary-d); text-decoration: none; }
+
+footer.site { margin: 80px 0 0; padding: 28px 0 44px; border-top: 1px solid var(--line); font-size: 13px;
+              letter-spacing: .08em; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+footer.site p { margin: 0; }

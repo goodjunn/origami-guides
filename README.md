@@ -25,7 +25,9 @@
     ├── build_pdf.py            # 產生列印版 PDF
     ├── build_index.py          # 產生首頁索引與 sitemap.xml
     ├── build_og.py             # 產生分享預覽圖 og/*.jpg
-    ├── home.css                # 首頁樣式（色票、紙紋、卡片），build_index.py 會內嵌
+    ├── theme.py / theme.css    # 全站共用：字型載入碼、色票（方案 A 和紙茶韻）、紙紋、品牌列、頁尾
+    ├── home.css                # 首頁樣式（主視覺、卡片牆）
+    ├── guide.css               # 教學頁樣式（步驟卡片、提醒、備註）
     ├── cutout.py               # 成品照去背成透明圖（示意用，正式版建議手動去背）
     ├── make_wordmark.py        # 產生 assets/wordmark.svg（ORIGAMI 折紙字標）
     └── seo.py                  # 網址、首頁 META、<head> 的 SEO / OG 標籤
