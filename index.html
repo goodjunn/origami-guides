@@ -90,11 +90,15 @@ footer.site p { margin: 0; }
 /* ── 卡片牆：無間距、無圓角，像一整面磚牆 ── */
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
 .card {
-  position: relative; transition: box-shadow .2s; display: flex; flex-direction: column; text-decoration: none; color: inherit;
+  position: relative; z-index: 0; transition: transform .25s ease, box-shadow .25s ease; display: flex; flex-direction: column; text-decoration: none; color: inherit;
   aspect-ratio: 1 / 1.1; padding: 18px 20px 22px; border-radius: 0;
   background: var(--d);                 /* --d、--m 由 HTML 行內指定：桌機三欄、手機兩欄各自錯開明暗 */
 }
-a.card:hover, a.card:focus-visible { box-shadow: inset 0 0 0 1.5px var(--accent); }   /* hover：重點色邊框 */
+/* hover：放大漂浮。卡片浮到相鄰卡片上方，加柔和投影，保留重點色邊框 */
+a.card:hover, a.card:focus-visible {
+  z-index: 1; transform: translateY(-6px) scale(1.03);
+  box-shadow: inset 0 0 0 1.5px var(--accent), 0 18px 32px -14px rgba(62, 58, 54, .35);
+}
 a.card:focus-visible { outline: 2px solid var(--accent-d); outline-offset: -5px; }
 
 /* 上排：左上是狀態（步驟數／即將推出），右上是前往箭頭 */
@@ -125,8 +129,11 @@ a.card:hover .go, a.card:focus-visible .go { color: var(--accent); transform: tr
   .go { height: 34px; } .tag { font-size: 13px; line-height: 34px; }
 }
 
-/* 系統設定「減少動態效果」時，箭頭只變色不移動 */
-@media (prefers-reduced-motion: reduce) { .go { transition: none; } a.card:hover .go, a.card:focus-visible .go { transform: none; } }
+/* 系統設定「減少動態效果」時，卡片與箭頭只變色、不移動不放大 */
+@media (prefers-reduced-motion: reduce) {
+  .card, .go { transition: none; }
+  a.card:hover, a.card:focus-visible, a.card:hover .go, a.card:focus-visible .go { transform: none; }
+}
 </style>
 </head>
 <body>
