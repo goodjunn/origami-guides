@@ -4,7 +4,7 @@
 .top .back { text-decoration: none; color: var(--ink-2); font-size: 14px; letter-spacing: .1em; }
 .top .back:hover { color: var(--accent-d); }
 
-header.intro { padding: 56px 0 36px; border-bottom: 1px solid var(--line); margin-bottom: 40px; }
+header.intro { padding: 56px 0 36px; border-bottom: 1px solid var(--line); margin-bottom: 36px; }
 .count { font-size: 15px; letter-spacing: .16em; color: var(--accent-d); margin: 0 0 8px; }   /* 步數：重點色（文字用） */
 header.intro h1 { font-family: var(--serif); font-weight: 500; margin: 0; font-size: clamp(30px, 5.2vw, 44px);
                   letter-spacing: .14em; line-height: 1.25; }
@@ -12,6 +12,7 @@ header.intro h1 { font-family: var(--serif); font-weight: 500; margin: 0; font-s
 
 /* 準備材料：標題下方的規格表，項目名稱用重點色 */
 .materials { margin: 26px 0 0; }
+header.intro h1 + .materials { margin-top: 30px; }
 .materials h2 { font-family: var(--serif); font-weight: 500; font-size: 17px; letter-spacing: .16em; margin: 0 0 8px; }
 .materials dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 32px;
                 border-top: 1px solid var(--line); }
@@ -25,6 +26,10 @@ header.intro h1 { font-family: var(--serif); font-weight: 500; margin: 0; font-s
 .key span, .note span { flex: none; font-size: 13px; letter-spacing: .2em; font-weight: 500; color: var(--accent-d); }
 .key p { margin: 0; font-size: 16px; flex: 1 1 260px; }
 .key b, .note b { color: var(--accent-d); font-weight: 500; }
+
+.steps-head { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; margin: 0 0 20px; }
+.steps-head h2 { font-family: var(--serif); font-weight: 500; font-size: 22px; letter-spacing: .16em; margin: 0; }
+.steps-head p { margin: 0; font-size: 15px; color: var(--ink-2); }
 
 /* 步驟：圓角卡片，底色用底色的亮階 */
 .steps { display: grid; gap: 40px 28px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }

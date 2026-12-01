@@ -52,6 +52,9 @@ for i, (title, desc) in enumerate(C.STEPS, 1):
         </figcaption>
       </figure>""")
 
+lede = f'<p class="lede">{C.LEDE}</p>' if C.LEDE else ""
+# 全站固定的閱讀說明：每篇教學都一樣，放在步驟區塊的標題列，不寫進各教學的內容檔
+STEPS_NOTE = "照片是每一步完成後的樣子。"
 rows = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in getattr(C, "MATERIALS", []) if v)
 materials = f'\n      <section class="materials"><h2>準備材料</h2><dl>{rows}</dl></section>' if rows else ""
 
@@ -73,10 +76,11 @@ html = f"""<!DOCTYPE html>
     <header class="intro">
       <p class="count">{len(C.STEPS)} 步</p>
       <h1>{C.TITLE}</h1>
-      <p class="lede">{C.LEDE}</p>{materials}
+      {lede}{materials}
       <div class="key"><span>關鍵</span><p>{C.KEY}</p></div>
     </header>
 
+    <div class="steps-head"><h2>步驟</h2><p>{STEPS_NOTE}</p></div>
     <main class="steps">
 {chr(10).join(cards)}
     </main>
