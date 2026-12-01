@@ -7,3 +7,8 @@ Thumbs.db
 report.html
 origami-guides-report.pdf
 
+
+# 本機工作檔：設計提案與示意、設計檢查設定、預覽伺服器設定（不上線）
+design/
+.impeccable/
+.claude/
