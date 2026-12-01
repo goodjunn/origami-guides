@@ -13,7 +13,7 @@ COPYRIGHT = "© 2026 Jüniuz Lab"
 LEAD = "往生摺紙的圖解教學。每一步一張照片、一句說明，看圖就能折。"
 
 # 聯絡管道：有 LINE 官方帳號連結就用 LINE，否則退回 GitHub Issues（都不公開個人信箱）。
-LINE_URL = ""   # LINE 官方帳號的加入好友連結（例如 https://lin.ee/xxxx）；填入後優先使用
+LINE_URL = "https://line.me/R/ti/p/%40002upmok"   # LINE 官方帳號的加入好友連結（例如 https://lin.ee/xxxx）；填入後優先使用
 CONTACT_URL, CONTACT_LABEL = (LINE_URL, "加入 LINE 官方帳號") if LINE_URL else (
     "https://github.com/goodjunn/origami-guides/issues/new", "透過 GitHub 留言聯繫")
 

@@ -17,6 +17,6 @@
 
 ## 聯絡
 
-如需轉載或合作，請透過本儲存庫的 Issues 留言。
+如需轉載或合作，歡迎透過 LINE 官方帳號（@002upmok）聯繫：https://line.me/R/ti/p/%40002upmok
 
 © 2026 Jüniuz Lab. All rights reserved.
