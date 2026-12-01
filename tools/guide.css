@@ -1,8 +1,6 @@
 /* 紙引・手帖 · 教學頁樣式。色票與共用元素在 theme.css。
    原則：照片是主角，框線與色塊都退到背景；重點色用在步驟編號、步數、照片上的箭頭與強調字。 */
 .wrap.guide { max-width: 1240px; }
-.top .back { text-decoration: none; color: var(--ink-2); font-size: 14px; letter-spacing: .1em; }
-.top .back:hover { color: var(--accent-d); }
 
 header.intro { padding: 56px 0 36px; border-bottom: 1px solid var(--line); margin-bottom: 36px; }
 header.intro h1 { font-family: var(--serif); font-weight: 500; margin: 0; font-size: clamp(30px, 5.2vw, 44px);

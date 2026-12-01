@@ -23,3 +23,18 @@ ADOBE_FONTS = """<script>
 </script>"""
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
          '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">')
+
+
+# 導覽列：左側品牌、右側頁面連結。prefix 為頁面到網站根目錄的相對路徑，current 為目前所在的項目。
+# 普渡頁上線後，在 NAV 加上 ("普渡", "pudu/") 即可。
+NAV = [("教學", ""), ("關於", "about/")]
+
+
+def nav(prefix, current):
+    home = prefix or "./"
+    items = []
+    for label, href in NAV:
+        cur = ' aria-current="page"' if label == current else ""
+        items.append(f'<li><a href="{(prefix + href) or "./"}"{cur}>{label}</a></li>')
+    return (f'<nav class="top" aria-label="網站導覽"><a class="brand" href="{home}">紙引・手帖</a>'
+            f'<ul class="menu">{"".join(items)}</ul></nav>')

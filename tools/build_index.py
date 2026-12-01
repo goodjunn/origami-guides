@@ -4,7 +4,7 @@ import importlib, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from analytics import snippet, INDEX_TRACKING_JS
 from seo import SITE, HOME_META, head_tags
-from theme import ADOBE_FONTS, FONTS, css
+from theme import ADOBE_FONTS, FONTS, css, nav
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -79,7 +79,7 @@ html = f"""<!DOCTYPE html>
 </head>
 <body>
   <div class="wrap">
-    <div class="top"><a class="brand" href="./">紙引・手帖</a></div>
+    {nav("", "教學")}
     <header class="hero">
       <img class="wordmark" src="assets/wordmark.svg" alt="ORIGAMI">
       <h1>往生折紙教學</h1>
@@ -98,8 +98,8 @@ out = os.path.join(ROOT, "index.html")
 open(out, "w", encoding="utf-8").write(html)
 print(out, os.path.getsize(out) // 1024, "KB")
 
-# sitemap.xml：首頁與每篇教學頁（不收錄 PDF）
-urls = [SITE] + [f"{SITE}guides/{slug}/" for slug, _t, n, _i in GUIDES if n]
+# sitemap.xml：首頁、關於頁與每篇已上線的教學頁（不收錄 PDF）
+urls = [SITE, f"{SITE}about/"] + [f"{SITE}guides/{slug}/" for slug, _t, n, _i in GUIDES if n]
 sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
            + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls)

@@ -4,7 +4,7 @@ import base64, importlib, io, os, sys
 from PIL import Image
 from analytics import snippet, STEP_TRACKING_JS
 from seo import head_tags
-from theme import ADOBE_FONTS, FONTS, css
+from theme import ADOBE_FONTS, FONTS, css, nav
 
 ACCENT = "#B86B52"  # 色彩方案 A 重點色・枯山水陶紅：照片上的箭頭
 
@@ -76,7 +76,7 @@ html = f"""<!DOCTYPE html>
 </head>
 <body>
   <div class="wrap guide">
-    <div class="top"><a class="brand" href="../../">紙引・手帖</a><a class="back" href="../../">← 全部教學</a></div>
+    {nav("../../", "教學")}
     <header class="intro">
       <h1>{C.TITLE}</h1>
       {lede}{specs}

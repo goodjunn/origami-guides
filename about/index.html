@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>關於紙引・手帖｜往生折紙教學的緣起</title>
+<meta name="description" content="紙引・手帖整理往生摺紙的圖解教學，每一步一張照片、一句說明，給需要自己動手折的家屬與宮廟義工。">
+<link rel="canonical" href="https://goodjunn.github.io/origami-guides/about/">
+<meta name="theme-color" content="#F7F5F0">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="紙引・手帖">
+<meta property="og:title" content="關於紙引・手帖">
+<meta property="og:description" content="往生摺紙圖解教學的緣起與使用說明。">
+<meta property="og:url" content="https://goodjunn.github.io/origami-guides/about/">
+<meta property="og:image" content="https://goodjunn.github.io/origami-guides/og/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="往生折紙教學：蓮花紙折法一步一圖">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+<script>
+  (function(d) {
+    var config = {
+      kitId: 'rku1ksv',
+      scriptTimeout: 3000,
+      async: true
+    },
+    h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\bwf-loading\b/g,"")+" wf-inactive";},config.scriptTimeout),tk=d.createElement("script"),f=false,s=d.getElementsByTagName("script")[0],a;h.className+=" wf-loading";tk.src='https://use.typekit.net/'+config.kitId+'.js';tk.async=true;tk.onload=tk.onreadystatechange=function(){a=this.readyState;if(f||a&&a!="complete"&&a!="loaded")return;f=true;clearTimeout(t);try{Typekit.load(config)}catch(e){}};s.parentNode.insertBefore(tk,s)
+  })(document);
+</script>
+<!-- Analytics: Google Analytics + Microsoft Clarity + 滾動深度追蹤（共用檔案） -->
+<script src="../analytics.js"></script>
+<style>
+/* 紙引・手帖 · 全站共用樣式（色彩方案 A「和紙茶韻」）：色票、紙紋、頂部品牌列、頁尾。
+   首頁另加 home.css，教學頁另加 guide.css。
+   主色焙茶暖棕、輔助色亞麻米沙、重點色枯山水陶紅；原色只用於大字與圖形，小字用調暗的「文字用」版本。 */
+:root {
+  /* 中性色。卡片只在底色上加亮、加深 10% 做同色階變化 */
+  --paper:    #F7F5F0;   /* 底色・雁皮紙白，也是卡片的基準色 */
+  --paper-lt: #FFFDF8;   /* 基準色明度 +10% */
+  --paper-dk: #DEDCD7;   /* 基準色明度 −10% */
+  --line:     #DDDBD6;
+  --ink:      #3E3A36;   /* 內文・濃墨灰（10.3:1） */
+  --ink-2:    #5C5854;   /* 次要文字（在最深的卡片底上 4.5:1 以上） */
+
+  --primary:   #8C7A6B;  /* 主色・焙茶暖棕：字標、大標題、圖形（3.8:1，不用於小字） */
+  --primary-d: #5F5447;  /* 主色・文字用 */
+  --second:    #D8CFC4;  /* 輔助色・亞麻米沙：標籤、分隔、強調區塊 */
+  --second-lt: #EDE9E4;  /* 輔助色淡化：提醒與備註區塊的淺底色 */
+  --accent:    #B86B52;  /* 重點色・枯山水陶紅：箭頭、hover、進度條（3.7:1，不用於小字） */
+  --accent-lt: #F4E7E3;  /* 重點色淡化：小標籤的淺底色 */
+  --accent-d:  #814A3C;  /* 重點色・文字用：「即將推出」等狀態 */
+
+  --serif: "source-han-serif-tc", "fz-shu-song-gb18030", "Noto Serif TC", serif;   /* Adobe Fonts 套件 rku1ksv；載入失敗時退回 Noto Serif TC（開源） */
+  --sans:  "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; color: var(--ink); font-family: var(--sans); line-height: 1.7;
+  background-color: var(--paper);
+  /* 仿雁皮紙：細雜訊 + 極淡的橫向纖維，純 SVG 濾鏡、不用圖檔 */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .30 0 0 0 0 .22 0 0 0 .16 -.02'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .5' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .35 0 0 0 0 .25 0 0 0 .10 -.02'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+}
+a { color: inherit; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+.top { padding: 28px 0 0; display: flex; justify-content: space-between; align-items: center;
+       font-size: 13px; letter-spacing: .14em; color: var(--ink-2); }
+.top .brand { font-family: var(--serif); font-weight: 500; font-size: 18px; letter-spacing: .24em; color: var(--primary-d); text-decoration: none; }
+.menu { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
+.menu a { font-size: 14.5px; letter-spacing: .16em; color: var(--ink-2); text-decoration: none; padding-bottom: 4px;
+          border-bottom: 1.5px solid transparent; transition: color .2s, border-color .2s; }
+.menu a:hover { color: var(--accent-d); }
+.menu a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }   /* 目前頁面：重點色底線 */
+@media (max-width: 640px) { .menu { gap: 18px; } .menu a { font-size: 14px; letter-spacing: .1em; } .top .brand { font-size: 16px; letter-spacing: .18em; } }
+
+footer.site { margin: 80px 0 0; padding: 28px 0 44px; border-top: 1px solid var(--line); font-size: 13px;
+              letter-spacing: .08em; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+footer.site p { margin: 0; }
+
+/* 紙引・手帖 · 關於頁樣式。色票與共用元素在 theme.css。
+   單欄閱讀：行寬控制在約 34 字，段落之間留白，小標用襯線字。 */
+.wrap.about { max-width: 760px; }
+.about header.intro { padding: 72px 0 40px; border-bottom: 1px solid var(--line); }
+.about h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(28px, 5vw, 38px); letter-spacing: .16em; margin: 0 0 14px; }
+.about .lead { margin: 0; font-size: 17px; color: var(--ink-2); }
+
+.about main section { display: grid; grid-template-columns: 8em 1fr; gap: 0 32px; padding: 32px 0; border-bottom: 1px solid var(--line); }
+.about main h2 { font-family: var(--serif); font-weight: 500; font-size: 18px; letter-spacing: .16em; margin: 0; color: var(--primary-d); line-height: 1.8; }
+.about main p { margin: 0 0 12px; font-size: 16.5px; line-height: 1.9; max-width: 34em; }
+.about main p:last-child { margin-bottom: 0; }
+
+@media (max-width: 640px) {
+  .about header.intro { padding: 48px 0 28px; }
+  .about main section { grid-template-columns: 1fr; padding: 26px 0; }
+  .about main h2 { margin-bottom: 8px; }
+}
+</style>
+</head>
+<body>
+  <div class="wrap about">
+    <nav class="top" aria-label="網站導覽"><a class="brand" href="../">紙引・手帖</a><ul class="menu"><li><a href="../">教學</a></li><li><a href="../about/" aria-current="page">關於</a></li></ul></nav>
+    <header class="intro">
+      <h1>關於紙引・手帖</h1>
+      <p class="lead">往生摺紙的圖解教學。每一步一張照片、一句說明，看圖就能折。</p>
+    </header>
+    <main>
+      <section><h2>緣起</h2><div><p>家裡辦喪事時，需要自己動手折蓮花、紙鞋子和紙衣服。網路上的教學很多，卻分散在各處，說法也不一致，關鍵的細節常常一筆帶過。</p><p>當時一邊摸索一邊折，也把確認過的折法記錄下來。這個網站就是那些紀錄的整理。</p></div></section>
+      <section><h2>給誰用</h2><div><p>給正在辦喪事、需要自己動手折的家屬，也給每年準備普渡的宮廟義工。不論是第一次折，還是要帶新加入的人一起折，都可以照著同一份圖解做。</p></div></section>
+      <section><h2>只教怎麼折</h2><div><p>本網站僅示範摺紙的方法與步驟，不涉及宗教儀式或習俗說明。各地做法不同，請依家中習慣或所屬信仰安排。</p></div></section>
+      <section><h2>分享與使用</h2><div><p>歡迎把網站連結分享給需要的人。網站上的照片、圖解與文字，著作權屬 Jüniuz Lab 所有，未經同意請勿轉載、重製或用於商業用途。</p></div></section>
+    </main>
+    <footer class="site"><p>© 2026 Jüniuz Lab</p></footer>
+  </div>
+</body>
+</html>

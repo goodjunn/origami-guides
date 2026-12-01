@@ -23,11 +23,11 @@ HOME_META = {
 GSC_VERIFY = "3aVAuhxIKJBMMQ7MqWW7q2LMn6Ofbdxq_z2Zfqei2CI"  # Search Console 擁有權驗證，只放首頁
 
 
-def head_tags(m, path, og_type):
+def head_tags(m, path, og_type, image=None):
     """m：含 title / description / og_title / og_description / og_image_alt 的 dict。
     path：相對於網站根目錄的路徑，首頁為 ""，教學頁為 "guides/<slug>/"。"""
     url = SITE + path
-    img = SITE + "og/" + (path.strip("/").split("/")[-1] if path else "home") + ".jpg"
+    img = SITE + "og/" + (image or (path.strip("/").split("/")[-1] if path else "home")) + ".jpg"
     e = lambda s: escape(s, quote=True)
     verify = f'\n<meta name="google-site-verification" content="{GSC_VERIFY}">' if not path else ""
     return f"""<title>{e(m["title"])}</title>
@@ -45,3 +45,13 @@ def head_tags(m, path, og_type):
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{e(m["og_image_alt"])}">
 <meta name="twitter:card" content="summary_large_image">{verify}"""
+
+
+# 關於頁：分享圖沿用首頁的 og/home.jpg
+ABOUT_META = {
+    "title": "關於紙引・手帖｜往生折紙教學的緣起",
+    "description": "紙引・手帖整理往生摺紙的圖解教學，每一步一張照片、一句說明，給需要自己動手折的家屬與宮廟義工。",
+    "og_title": "關於紙引・手帖",
+    "og_description": "往生摺紙圖解教學的緣起與使用說明。",
+    "og_image_alt": "往生折紙教學：蓮花紙折法一步一圖",
+}

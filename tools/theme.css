@@ -38,6 +38,12 @@ a { color: inherit; }
 .top { padding: 28px 0 0; display: flex; justify-content: space-between; align-items: center;
        font-size: 13px; letter-spacing: .14em; color: var(--ink-2); }
 .top .brand { font-family: var(--serif); font-weight: 500; font-size: 18px; letter-spacing: .24em; color: var(--primary-d); text-decoration: none; }
+.menu { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
+.menu a { font-size: 14.5px; letter-spacing: .16em; color: var(--ink-2); text-decoration: none; padding-bottom: 4px;
+          border-bottom: 1.5px solid transparent; transition: color .2s, border-color .2s; }
+.menu a:hover { color: var(--accent-d); }
+.menu a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }   /* 目前頁面：重點色底線 */
+@media (max-width: 640px) { .menu { gap: 18px; } .menu a { font-size: 14px; letter-spacing: .1em; } .top .brand { font-size: 16px; letter-spacing: .18em; } }
 
 footer.site { margin: 80px 0 0; padding: 28px 0 44px; border-top: 1px solid var(--line); font-size: 13px;
               letter-spacing: .08em; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
