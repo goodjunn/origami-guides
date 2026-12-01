@@ -101,13 +101,10 @@ a.card:focus-visible { outline: 2px solid var(--accent-d); outline-offset: -5px;
 .row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
 .tag { font-size: 14px; letter-spacing: .1em; color: var(--ink-2); line-height: 38px; }
 .tag.soon { color: var(--accent-d); }
-.go {
-  width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid var(--ink); display: grid; place-items: center;
-  flex: none; transition: background .2s, color .2s, border-color .2s;
-}
-.go svg { width: 18px; height: 18px; }   /* 線條樣式沿用 Lucide 圖示本身的設定 */
-a.card:hover .go, a.card:focus-visible .go { background: var(--accent); border-color: var(--accent); color: var(--paper-lt); }   /* hover：重點色箭頭 */
-.card.soon .go { border: 1.5px dashed var(--ink-2); color: var(--ink-2); }
+.go { display: grid; place-items: center; width: 24px; height: 38px; flex: none; color: var(--ink); transition: color .2s, transform .2s; }
+.go svg { width: 22px; height: 22px; }   /* 無外框，只留箭頭；線條樣式沿用 Lucide 圖示本身的設定 */
+a.card:hover .go, a.card:focus-visible .go { color: var(--accent); transform: translate(2px, -2px); }   /* hover：箭頭變重點色並往右上輕移 */
+.card.soon .go { color: var(--ink-2); opacity: .45; }   /* 未推出：淡化箭頭 */
 
 .art { flex: 1; display: grid; place-items: center; padding: 6px 0 14px; min-height: 0; }
 .art img, .art svg { max-width: 76%; max-height: 100%; width: auto; height: auto; }
@@ -125,8 +122,11 @@ a.card:hover .go, a.card:focus-visible .go { background: var(--accent); border-c
   .hero { padding: 48px 0 36px; }
   .card { padding: 12px 14px 16px; }
   .card h2 { font-size: 20px; }
-  .go { width: 34px; height: 34px; } .tag { font-size: 13px; line-height: 34px; }
+  .go { height: 34px; } .tag { font-size: 13px; line-height: 34px; }
 }
+
+/* 系統設定「減少動態效果」時，箭頭只變色不移動 */
+@media (prefers-reduced-motion: reduce) { .go { transition: none; } a.card:hover .go, a.card:focus-visible .go { transform: none; } }
 </style>
 </head>
 <body>
