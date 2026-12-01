@@ -56,7 +56,7 @@ lede = f'<p class="lede">{C.LEDE}</p>' if C.LEDE else ""
 # 全站固定的閱讀說明：每篇教學都一樣，放在步驟區塊的標題列，不寫進各教學的內容檔
 STEPS_NOTE = "照片是每一步完成後的樣子。"
 # 概要：步數與準備材料放在同一張規格表，格式一致。短的項目並排，長的項目（如紙張說明）獨占一列
-facts = [("步驟", f"{len(C.STEPS)} 步")] + [(k, v) for k, v in getattr(C, "MATERIALS", []) if v]
+facts = [("步驟", f"共 {len(C.STEPS)} 步")] + [(k, v) for k, v in getattr(C, "MATERIALS", []) if v]
 facts.sort(key=lambda kv: len(kv[1]) > 20)
 wide = lambda v: ' class="wide"' if len(v) > 20 else ""
 rows = "".join(f"<div{wide(v)}><dt>{k}</dt><dd>{v}</dd></div>" for k, v in facts)
