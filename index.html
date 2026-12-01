@@ -105,7 +105,7 @@ a.card:focus-visible { outline: 2px solid var(--accent-d); outline-offset: -5px;
   width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid var(--ink); display: grid; place-items: center;
   flex: none; transition: background .2s, color .2s, border-color .2s;
 }
-.go svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.go svg { width: 18px; height: 18px; }   /* 線條樣式沿用 Lucide 圖示本身的設定 */
 a.card:hover .go, a.card:focus-visible .go { background: var(--accent); border-color: var(--accent); color: var(--paper-lt); }   /* hover：重點色箭頭 */
 .card.soon .go { border: 1.5px dashed var(--ink-2); color: var(--ink-2); }
 
@@ -139,32 +139,32 @@ a.card:hover .go, a.card:focus-visible .go { background: var(--accent); border-c
     </header>
     <main class="grid">
       <a class="card" style="--d:var(--paper-lt);--m:var(--paper-lt)" href="guides/lotus-shoe/index.html" data-guide="lotus-shoe">
-        <div class="row"><span class="tag">11 步</span><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div>
+        <div class="row"><span class="tag">11 步</span><span class="go" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></div>
         <div class="art"><img src="guides/lotus-shoe/cover.webp" alt="蓮花鞋成品" width="320" loading="lazy"></div>
         <h2>蓮花鞋</h2>
       </a>
       <div class="card soon" style="--d:var(--paper);--m:var(--paper)" aria-disabled="true">
-        <div class="row"><span class="tag soon">即將推出</span><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div>
+        <div class="row"><span class="tag soon">即將推出</span><span class="go" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></div>
         <div class="art"><svg viewBox="0 0 120 120" aria-hidden="true"><g transform="translate(60,62)"><ellipse cx="0" cy="-30" rx="12" ry="27" transform="rotate(0)" fill="#6F8566"/><ellipse cx="0" cy="-30" rx="12" ry="27" transform="rotate(45)" fill="#8DA183"/><ellipse cx="0" cy="-30" rx="12" ry="27" transform="rotate(90)" fill="#6F8566"/><ellipse cx="0" cy="-30" rx="12" ry="27" transform="rotate(135)" fill="#8DA183"/><ellipse cx="0" cy="-30" rx="12" ry="27" transform="rotate(180)" fill="#6F8566"/><ellipse cx="0" cy="-30" rx="12" ry="27" transform="rotate(225)" fill="#8DA183"/><ellipse cx="0" cy="-30" rx="12" ry="27" transform="rotate(270)" fill="#6F8566"/><ellipse cx="0" cy="-30" rx="12" ry="27" transform="rotate(315)" fill="#8DA183"/><circle r="9" fill="#EDDFD3"/></g></svg></div>
         <h2>蓮花 18 張</h2>
       </div>
       <div class="card soon" style="--d:var(--paper-dk);--m:var(--paper)" aria-disabled="true">
-        <div class="row"><span class="tag soon">即將推出</span><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div>
+        <div class="row"><span class="tag soon">即將推出</span><span class="go" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></div>
         <div class="art"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M38 16 52 10Q60 22 68 10L82 16 110 38 97 58 84 49V108H36V49L23 58 10 38Z" fill="#B8735C"/><path d="M52 10Q60 22 68 10L64 8H56Z" fill="#8F4F3C"/></svg></div>
         <h2>紙衣服</h2>
       </div>
       <div class="card soon" style="--d:var(--paper);--m:var(--paper-dk)" aria-disabled="true">
-        <div class="row"><span class="tag soon">即將推出</span><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div>
+        <div class="row"><span class="tag soon">即將推出</span><span class="go" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></div>
         <div class="art"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M34 10H86L93 108H66L60 50 54 108H27Z" fill="#B8735C"/><path d="M34 10H86V22H34Z" fill="#8F4F3C"/></svg></div>
         <h2>紙褲子</h2>
       </div>
       <div class="card soon" style="--d:var(--paper-dk);--m:var(--paper-dk)" aria-disabled="true">
-        <div class="row"><span class="tag soon">即將推出</span><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div>
+        <div class="row"><span class="tag soon">即將推出</span><span class="go" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></div>
         <div class="art"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M46 8H74L96 112H24Z" fill="#B8735C"/><path d="M46 8H74L75.5 20H44.5Z" fill="#8F4F3C"/></svg></div>
         <h2>長裙</h2>
       </div>
       <div class="card soon" style="--d:var(--paper-lt);--m:var(--paper-lt)" aria-disabled="true">
-        <div class="row"><span class="tag soon">即將推出</span><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div>
+        <div class="row"><span class="tag soon">即將推出</span><span class="go" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></div>
         <div class="art"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M42 30H78L100 84H20Z" fill="#B8735C"/><path d="M42 30H78L79.5 42H40.5Z" fill="#8F4F3C"/></svg></div>
         <h2>短裙</h2>
       </div>

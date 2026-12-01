@@ -24,7 +24,7 @@ a.card:focus-visible { outline: 2px solid var(--accent-d); outline-offset: -5px;
   width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid var(--ink); display: grid; place-items: center;
   flex: none; transition: background .2s, color .2s, border-color .2s;
 }
-.go svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.go svg { width: 18px; height: 18px; }   /* 線條樣式沿用 Lucide 圖示本身的設定 */
 a.card:hover .go, a.card:focus-visible .go { background: var(--accent); border-color: var(--accent); color: var(--paper-lt); }   /* hover：重點色箭頭 */
 .card.soon .go { border: 1.5px dashed var(--ink-2); color: var(--ink-2); }
 
