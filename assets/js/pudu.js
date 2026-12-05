@@ -1,4 +1,4 @@
-window.PUDU = {"dates": "https://docs.google.com/spreadsheets/d/1jfB9Y-CaMS8YVo0HaPzDumgpcdJoopyUW4sTLtqq_wE/gviz/tq?tqx=out:csv&headers=1&gid=0", "counts": "https://docs.google.com/spreadsheets/d/1jfB9Y-CaMS8YVo0HaPzDumgpcdJoopyUW4sTLtqq_wE/gviz/tq?tqx=out:csv&headers=1&gid=1"};
+window.PUDU = {"dates": "https://docs.google.com/spreadsheets/d/1jfB9Y-CaMS8YVo0HaPzDumgpcdJoopyUW4sTLtqq_wE/gviz/tq?tqx=out:csv&headers=1&gid=0", "counts": "https://docs.google.com/spreadsheets/d/1jfB9Y-CaMS8YVo0HaPzDumgpcdJoopyUW4sTLtqq_wE/gviz/tq?tqx=out:csv&headers=1&gid=3"};
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var stage = $('stage'), CACHE = 'pudu-cache-v1', STALE = 5 * 60 * 1000;
@@ -39,6 +39,28 @@ window.PUDU = {"dates": "https://docs.google.com/spreadsheets/d/1jfB9Y-CaMS8YVo0
       return o;
     }).filter(function (o) { return /^\d{4}$/.test(o.year); });
   }
+  function tallies(text) {
+    var rows = parseCSV(text), head = (rows.shift() || []).map(function (h) { return h.trim(); });
+    var yearAt = head.indexOf('年度'), kindAt = head.indexOf('內容'), dateAt = head.indexOf('更新日期');
+    if (yearAt < 0 || kindAt < 0) throw new Error('unexpected sheet');
+    var cols = [], by = {}, list = [];
+    head.forEach(function (h, i) {
+      var m = /^(.+?)\s*[（(](.+?)[）)]$/.exec(h);
+      if (m) cols.push({ at: i, item: m[1], unit: m[2] });
+    });
+    rows.forEach(function (r) {
+      var year = (r[yearAt] || '').trim(), kind = (r[kindAt] || '').trim();
+      var field = kind === '目標' ? 'goal' : kind === '已完成' ? 'done' : '';
+      if (!field || !/^\d{4}$/.test(year)) return;
+      cols.forEach(function (c) {
+        var key = year + '|' + c.item, o = by[key];
+        if (!o) list.push(o = by[key] = { year: year, item: c.item, unit: c.unit, done: '', goal: '', updated: '' });
+        o[field] = (r[c.at] || '').trim();
+        if (field === 'done' && dateAt >= 0) o.updated = (r[dateAt] || '').trim();
+      });
+    });
+    return list;
+  }
   function get(url) {
     var ctl = window.AbortController ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 8000);
@@ -51,7 +73,7 @@ window.PUDU = {"dates": "https://docs.google.com/spreadsheets/d/1jfB9Y-CaMS8YVo0
     return Promise.all([get(window.PUDU.dates), get(window.PUDU.counts)]).then(function (t) {
       data = {
         dates: records(t[0], { year: '年度', date: '國曆', lunar: '農曆', end: '結束時間' }),
-        counts: records(t[1], { year: '年度', item: '項目', unit: '單位', done: '已完成', goal: '目標', updated: '更新日期' })
+        counts: tallies(t[1])
       };
       loadedAt = Date.now(); failed = false;
       try { localStorage.setItem(CACHE, JSON.stringify({ at: loadedAt, data: data })); } catch (e) {}
@@ -259,19 +281,29 @@ window.PUDU = {"dates": "https://docs.google.com/spreadsheets/d/1jfB9Y-CaMS8YVo0
       var done = count(r.done), goal = count(r.goal), unit = r.unit || li.dataset.unit;
       var cap = li.querySelector('.cap'), under = li.querySelector('.under'), arc = li.querySelector('.arc');
       cap.textContent = ''; under.textContent = '';
-      cap.appendChild(document.createTextNode(done === null ? 'N/A' : fmt(done)));
-      cap.classList.toggle('na', !done);
-      if (done !== null) cap.appendChild(el('small', '', unit));
-      cap.classList.toggle('long', done !== null && done >= 10000);
-      if (goal) {
-        under.appendChild(el('span', 'goal', '期望量 ' + fmt(goal) + ' ' + unit));
-        if (done !== null && done < goal) {
-          var left = el('span', 'left', '尚缺 ');
-          left.appendChild(el('b', '', fmt(goal - done)));
-          left.appendChild(document.createTextNode(' ' + unit));
-          under.appendChild(left);
-        } else if (done !== null) under.appendChild(el('span', 'met chip chip--done', done > goal ? '超額圓滿' : '圓滿達標'));
+      var opt = li.classList.contains('opt');
+      var n = done || 0, met = !!goal && n >= goal;
+      if (goal && !met) {
+        cap.appendChild(document.createTextNode(fmt(n)));
+        cap.appendChild(el('small', '', '/ ' + fmt(goal) + ' ' + unit));
+        under.appendChild(el('span', 'note', '還需 ' + fmt(goal - n) + ' ' + unit));
+      } else if (met) {
+        cap.appendChild(document.createTextNode(n > goal ? '超額圓滿' : '圓滿完成'));
+        under.appendChild(el('span', 'note', '完成 ' + fmt(n) + ' ' + unit));
+      } else {
+        if (done === null) cap.appendChild(document.createTextNode('N/A'));
+        else {
+          cap.appendChild(el('small', 'pre', '累計'));
+          cap.appendChild(document.createTextNode(fmt(done)));
+          cap.appendChild(el('small', '', unit));
+        }
+        if (opt) under.appendChild(el('span', 'note', done ? '積少成多' : '歡迎隨喜'));
       }
+      cap.classList.toggle('na', !goal && !done);
+      cap.classList.toggle('goaled', goal ? !met : !!done);
+      cap.classList.toggle('full', met);
+      cap.classList.toggle('long', Math.max(goal || 0, n) >= 10000);
+      li.classList.toggle('free', opt && !goal && done > 0);
       li.querySelector('.track').classList.toggle('empty', !goal);
       var ratio = goal && done ? Math.min(1, done / goal) : 0;
       arc.classList.toggle('empty', !ratio);
