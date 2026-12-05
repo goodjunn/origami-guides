@@ -29,6 +29,8 @@ a.card:hover .go, a.card:focus-visible .go { color: var(--accent); transform: tr
 .art > * { transition: transform .45s cubic-bezier(.2, .7, .3, 1), filter .45s ease, opacity .45s ease; }
 .card.soon .art > * { filter: saturate(.85); opacity: .86; }
 .card h2 { font-family: var(--serif); font-weight: 500; font-size: var(--fs-lg); letter-spacing: .14em; margin: 0; }
+.card h2 .sub { white-space: nowrap; font-size: var(--fs-md); letter-spacing: .08em; }
+.card h2 .bar { color: var(--primary); }
 .badge { display: inline-block; margin-left: var(--sp-2); padding: 2px var(--sp-2) 3px; font-family: var(--sans); font-size: var(--fs-sm); font-weight: 500;
          letter-spacing: .06em; color: var(--accent-d); background: var(--accent-lt); border-radius: 999px; vertical-align: 4px; }
 .grid.few { display: flex; justify-content: center; background: none; border: 0; }
@@ -37,9 +39,15 @@ a.card:hover .go, a.card:focus-visible .go { color: var(--accent); transform: tr
 @media (max-width: 640px) {
   .hero { padding: var(--sp-6) 0; }
   .art svg { width: 76%; }
-  .card { padding: var(--sp-3) var(--sp-3) var(--sp-4); }
-  .card h2 { font-size: var(--fs-md); }
+  .card { aspect-ratio: auto; padding: var(--sp-3) var(--sp-3) var(--sp-4); }
+  .art { flex: 1 0 auto; padding: var(--sp-3) 0 var(--sp-4); }
+  .card h2 { font-size: var(--fs-md); line-height: 1.5; white-space: nowrap; }
+  .card h2 .sub { font-size: .78em; letter-spacing: .02em; }
   .go { height: 34px; } .tag { font-size: var(--fs-sm); line-height: 34px; }
+}
+@media (max-width: 360px) {
+  .card h2 { letter-spacing: .08em; }
+  .card h2 .sub { font-size: var(--fs-xs); letter-spacing: 0; }
 }
 @media (hover: hover) {
   a.card:hover::before { animation: glow 3.2s ease-in-out infinite; }
