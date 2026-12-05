@@ -8,7 +8,10 @@ report.html
 origami-guides-report.pdf
 
 
-# 本機工作檔：設計提案與示意、設計檢查設定、預覽伺服器設定（不上線）
+# 本機工作檔：設計提案、測試與示意、紀錄、設計檢查與預覽伺服器設定（不上線、不上傳）
 design/
 .impeccable/
 .claude/
+
+# 網站產生程式、版型、樣式與插圖原始碼（只留在本機）
+tools/

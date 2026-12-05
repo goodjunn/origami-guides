@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>關於紙引・手帖｜往生折紙教學的緣起</title>
-<meta name="description" content="紙引・手帖整理往生摺紙的圖解教學，每一步一張照片、一句說明，給需要自己動手折的家屬與宮廟義工。">
+<title>關於紙引・手帖｜往生摺紙教學的緣起</title>
+<meta name="description" content="紙引・手帖的緣起、適用對象與使用說明。本站只示範往生摺紙的折法與步驟，不涉及儀式或習俗解釋。歡迎把網站連結分享給需要的人。">
 <link rel="canonical" href="https://goodjunn.github.io/origami-guides/about/">
 <meta name="theme-color" content="#F7F5F0">
 <meta property="og:type" content="website">
@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://goodjunn.github.io/origami-guides/og/home.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="往生折紙教學：蓮花紙折法一步一圖">
+<meta property="og:image:alt" content="往生摺紙教學：蓮花紙折法一步一圖">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
@@ -51,7 +51,15 @@
   --second-lt: #EDE9E4;  /* 輔助色淡化：提醒與備註區塊的淺底色 */
   --accent:    #B86B52;  /* 重點色・枯山水陶紅：箭頭、hover、進度條（3.7:1，不用於小字） */
   --accent-lt: #F4E7E3;  /* 重點色淡化：小標籤的淺底色 */
-  --accent-d:  #814A3C;  /* 重點色・文字用：「即將推出」等狀態 */
+  --accent-d:  #814A3C;  /* 重點色・文字用：「籌備中」等狀態 */
+
+  /* 間距：4px 基準。版面間距一律取這九級；1–3px 髮絲微調、以及配合插圖的幾何定位（燈籠、圓盤、匾額圓框）才寫實際值 */
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px; --sp-5: 24px;
+  --sp-6: 32px; --sp-7: 48px; --sp-8: 64px; --sp-9: 80px;
+
+  /* 字級：七級。xs–base 用黑體（註記、說明、內文），md 以上用明體（副標、步驟標題與品名、段落標題、頁面主標）。
+     主視覺展示字（直式標題條、燈籠倒數、圓盤內品名與數量）不在這七級內，隨容器寬度以 clamp()／cqw 縮放 */
+  --fs-xs: 12px; --fs-sm: 14px; --fs-base: 16px; --fs-md: 18px; --fs-lg: 22px; --fs-xl: 28px; --fs-2xl: 44px;
 
   --serif: "source-han-serif-tc", "fz-shu-song-gb18030", "Noto Serif TC", serif;   /* Adobe Fonts 套件 rku1ksv；載入失敗時退回 Noto Serif TC（開源） */
   --sans:  "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
@@ -68,41 +76,60 @@ body {
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .5' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .35 0 0 0 0 .25 0 0 0 .10 -.02'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
 }
 a { color: inherit; }
-.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 var(--sp-5); }   /* 外框內容 1152；普渡頁、關於頁的閱讀欄另限 960 */
 
-.top { padding: 28px 0 0; display: flex; justify-content: space-between; align-items: center;
-       font-size: 13px; letter-spacing: .14em; color: var(--ink-2); }
-.top .brand { font-family: var(--serif); font-weight: 500; font-size: 18px; letter-spacing: .24em; color: var(--primary-d); text-decoration: none; }
-.menu { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
-.menu a { font-size: 14.5px; letter-spacing: .16em; color: var(--ink-2); text-decoration: none; padding-bottom: 4px;
+.top { padding: var(--sp-6) 0 0; display: flex; justify-content: space-between; align-items: center;
+       font-size: var(--fs-sm); letter-spacing: .14em; color: var(--ink-2); }
+.top .brand { font-family: var(--serif); font-weight: 500; font-size: var(--fs-md); letter-spacing: .24em; color: var(--primary-d); text-decoration: none; }
+.menu { display: flex; gap: var(--sp-6); list-style: none; margin: 0; padding: 0; }
+.menu a { font-size: var(--fs-sm); letter-spacing: .16em; color: var(--ink-2); text-decoration: none; padding-bottom: var(--sp-1);
           border-bottom: 1.5px solid transparent; transition: color .2s, border-color .2s; }
 .menu a:hover { color: var(--accent-d); }
 .menu a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }   /* 目前頁面：重點色底線 */
-@media (max-width: 640px) { .menu { gap: 18px; } .menu a { font-size: 14px; letter-spacing: .1em; } .top .brand { font-size: 16px; letter-spacing: .18em; } }
+@media (max-width: 640px) { .menu { gap: var(--sp-4); } .menu a { font-size: var(--fs-sm); letter-spacing: .1em; } .top .brand { font-size: var(--fs-base); letter-spacing: .18em; } }
 
-footer.site { margin: 80px 0 0; padding: 28px 0 44px; border-top: 1px solid var(--line); font-size: 13px;
-              letter-spacing: .08em; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+footer.site { margin: var(--sp-9) 0 0; padding: var(--sp-6) 0 var(--sp-7); border-top: 1px solid var(--line); font-size: var(--fs-sm);
+              letter-spacing: .08em; color: var(--ink-2); text-align: center; }
 footer.site p { margin: 0; }
 
-/* 紙引・手帖 · 關於頁樣式。色票與共用元素在 theme.css。
-   單欄閱讀：行寬控制在約 34 字，段落之間留白，小標用襯線字。 */
-.wrap.about { max-width: 760px; }
-.about header.intro { padding: 72px 0 40px; border-bottom: 1px solid var(--line); }
-.about h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(28px, 5vw, 38px); letter-spacing: .16em; margin: 0 0 14px; }
-.about .lead { margin: 0; font-size: 17px; color: var(--ink-2); }
+/* 標籤：全站共用。chip--done 成果（淡金底深金字，約 6:1）；chip--note 操作提醒 */
+.chip { display: inline-flex; align-items: center; gap: var(--sp-1); padding: 0 var(--sp-3); line-height: 24px; border: 1px solid; border-radius: 999px;
+        font-family: var(--sans); font-size: var(--fs-sm); font-weight: 500; letter-spacing: .06em; white-space: nowrap; }
+.chip--done { background: #F4EBD7; border-color: #C6A768; color: #6B5330; }
+.chip--done::before { content: "✓"; color: #8A6D36; }
+.chip--note { background: var(--accent-lt); border-color: var(--accent-d); color: var(--accent-d); }
 
-.about main section { display: grid; grid-template-columns: 8em 1fr; gap: 0 32px; padding: 32px 0; border-bottom: 1px solid var(--line); }
-.about main h2 { font-family: var(--serif); font-weight: 600; font-size: 20px; letter-spacing: .16em; margin: 0; color: var(--primary-d); line-height: 1.7; }   /* 段落標題：較大、較粗 */
-.about main p { margin: 0 0 12px; font-size: 15px; font-weight: 400; line-height: 1.95; max-width: 34em; color: var(--ink-2); }   /* 內文：比標題小、細、顏色淡一階 */
+/* 紙引・手帖 · 關於頁樣式。色票與共用元素在 theme.css。
+   閱讀欄 960：手機行寬約 34 字、桌機 40 字，段落之間留白，小標用襯線字。「緣起」作為開場，字較大。 */
+.about header.intro, .about main { max-width: 960px; margin-inline: auto; }
+.about header.intro { padding: var(--sp-9) 0 var(--sp-7); border-bottom: 1px solid var(--line); }
+.about h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(var(--fs-xl), 5vw, var(--fs-2xl)); letter-spacing: .16em; margin: 0 0 var(--sp-3); }
+.about .lead { margin: 0; font-size: var(--fs-base); color: var(--ink-2); }
+
+.about main section { display: grid; grid-template-columns: 8em 1fr; gap: 0 var(--sp-6); padding: var(--sp-6) 0; border-bottom: 1px solid var(--line); }
+.about main h2 { font-family: var(--serif); font-weight: 600; font-size: var(--fs-lg); letter-spacing: .16em; margin: 0; color: var(--primary-d); line-height: 1.7; }   /* 段落標題：較大、較粗 */
+.about main p { margin: 0 0 var(--sp-3); font-size: var(--fs-base); font-weight: 400; line-height: 1.95; max-width: 34em; color: var(--ink-2); }   /* 內文：比標題小、細、顏色淡一階 */
 .about main p:last-child { margin-bottom: 0; }
-.about .contact { color: var(--ink); font-size: 15px; text-decoration: none; border-bottom: 1.5px solid var(--accent); padding-bottom: 2px; }
+.about .contact { color: var(--ink); font-size: var(--fs-base); text-decoration: none; border-bottom: 1.5px solid var(--accent); padding-bottom: 2px; }
 .about .contact:hover { color: var(--accent-d); }
 
 @media (max-width: 640px) {
-  .about header.intro { padding: 48px 0 28px; }
-  .about main section { grid-template-columns: 1fr; padding: 26px 0; }
-  .about main h2 { margin-bottom: 8px; }
+  .about header.intro { padding: var(--sp-7) 0 var(--sp-6); }
+  .about main section { grid-template-columns: 1fr; padding: var(--sp-5) 0; }
+  .about main h2 { margin-bottom: var(--sp-2); }
 }
+
+@media (min-width: 1000px) {
+  .about main section { grid-template-columns: 10em 1fr; column-gap: var(--sp-7); }
+  .about main p { font-size: var(--fs-md); max-width: 40em; }
+  .about .lead, .about .contact { font-size: var(--fs-md); }
+}
+
+/* 緣起：開場段落 */
+.about main section:first-of-type { padding-block: var(--sp-7); }
+.about main section:first-of-type h2 { color: var(--accent-d); }
+.about main section:first-of-type p { font-family: var(--serif); font-size: var(--fs-md); line-height: 2; color: var(--ink); }
+@media (min-width: 1000px) { .about main section:first-of-type p { font-size: var(--fs-lg); max-width: 32em; } }
 </style>
 </head>
 <body>
@@ -110,13 +137,14 @@ footer.site p { margin: 0; }
     <nav class="top" aria-label="網站導覽"><a class="brand" href="../">紙引・手帖</a><ul class="menu"><li><a href="../">教學</a></li><li><a href="../about/" aria-current="page">關於</a></li></ul></nav>
     <header class="intro">
       <h1>關於紙引・手帖</h1>
-      <p class="lead">往生摺紙的圖解教學。每一步一張照片、一句說明，看圖就能折。</p>
+      <p class="lead">紙引・手帖記錄往生摺紙的折法。這一頁說明圖解從哪裡來、給誰看、可以怎麼使用。</p>
     </header>
     <main>
       <section><h2>緣起</h2><div><p>這個網站源自一次家中的喪事。因緣際會，我體會到治喪期間親手摺紙的意義，於是想把這些經驗用圖文清楚記錄下來，讓更多需要的人也能安心照著折。</p></div></section>
-      <section><h2>適用對象</h2><div><p>適合正在辦理喪事、需要親手折紙的家屬，也適合每年籌備普渡的宮廟義工。無論是第一次動手，或是要帶著新夥伴一起完成，都能依循同一份圖解，一步一步慢慢折。</p></div></section>
+      <section><h2>適用對象</h2><div><p>適合正在辦理喪事、需要親手摺紙的家屬，也適合每年籌備普渡的宮廟義工。無論是第一次動手，或是要帶著新夥伴一起完成，都能依循同一份圖解，一步一步慢慢折。</p><p><a class="contact" href="../guides/lotus-shoe/">看紙鞋教學 →</a></p></div></section>
       <section><h2>內容範圍</h2><div><p>本網站僅示範摺紙的方法與步驟，不涉及宗教儀式或習俗說明。各地做法不同，請依家中習慣或所屬信仰安排。</p></div></section>
       <section><h2>使用說明</h2><div><p>若這些圖解對您有幫助，歡迎將網站連結分享給需要的人。網站上的照片、圖解與文字，著作權屬 Jüniuz Lab 所有；如需轉載、重製或其他用途，請先與我聯繫。</p></div></section>
+      <section><h2>資料蒐集</h2><div><p>本網站使用 Google Analytics 與 Microsoft Clarity 了解圖解的使用情形，例如瀏覽了哪些頁面、停留時間、點擊與捲動；Clarity 會以操作重播和熱點圖呈現。這些服務使用 Cookie 等技術，資料由 Google 與 Microsoft 依各自的隱私權政策處理，本站用來改善圖解。本網站不要求您填寫任何個人資料。</p><p><a class="contact" href="https://policies.google.com/technologies/partner-sites" rel="noopener">Google 如何使用資料 →</a></p><p><a class="contact" href="https://privacy.microsoft.com/privacystatement" rel="noopener">Microsoft 隱私權聲明 →</a></p></div></section>
       <section><h2>合作與聯繫</h2><div><p>有意合作或有網站設計與製作需求，歡迎與我聯繫並留言說明您的需求。</p><p><a class="contact" href="https://line.me/R/ti/p/%40002upmok" rel="noopener">加入 LINE 官方帳號 →</a></p></div></section>
     </main>
     <footer class="site"><p>© 2026 Jüniuz Lab</p></footer>

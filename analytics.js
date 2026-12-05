@@ -1,6 +1,9 @@
 /* 共用追蹤腳本：Google Analytics + Microsoft Clarity + 滾動深度追蹤
    所有頁面共用同一份設定，之後只需要維護這一個檔案。 */
 (function () {
+  // 本機預覽與直接開檔不送任何追蹤資料
+  if (location.protocol === 'file:' || /^(localhost|127\.|\[::1\])/.test(location.hostname)) return;
+
   var GA_ID = 'G-K96MZD53ZZ';
   var CLARITY_ID = 'xtlituu58e';
 
@@ -33,7 +36,8 @@
     thresholds.forEach(function (t) {
       if (pct >= t && !fired[t]) {
         fired[t] = true;
-        var guide = document.documentElement.getAttribute('data-guide') || 'home';
+        var section = /\/(about|pudu)\/(index\.html)?$/.exec(location.pathname);
+        var guide = document.documentElement.getAttribute('data-guide') || (section ? section[1] : 'home');
         if (typeof gtag === 'function') {
           gtag('event', 'scroll_depth', { guide: guide, percent: t });
         }
