@@ -1,0 +1,11 @@
+.plaque { --gilt: #A98A52; }
+.plaque .row { display: flex; justify-content: center; align-items: center; height: 46px; }
+.plaque .beads { position: relative; display: flex; flex: none; padding: 0 5px; height: 46px; }
+.plaque .beads svg { position: absolute; left: 0; top: 0; fill: none; stroke: var(--gilt); stroke-width: 1; overflow: visible; }
+.plaque b { width: 36px; display: grid; place-items: center; font-weight: 600; font-size: var(--fs-lg); line-height: 1; }
+.plaque .bar { position: relative; flex: 0 1 58px; height: 13px; margin: 0 -1px; border-block: 1px solid var(--gilt); }
+.plaque .bar::after { content: ""; position: absolute; top: 50%; right: 4px; width: 11px; height: 11px; margin-top: -6.5px; border-radius: 50%; border: 1px solid var(--gilt); }
+.plaque .bar.end::after { right: auto; left: 4px; }
+@media (min-width: 641px) {
+  .plaque .row { zoom: 1.3; }
+}
