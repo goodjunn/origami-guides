@@ -41,6 +41,7 @@ header.intro .strip { position: relative; z-index: 1; }
       color: var(--accent-d); }
 .no b { font-family: var(--serif); font-weight: 700; font-size: var(--fs-lg); font-variant-numeric: tabular-nums lining-nums; line-height: 1; }
 figcaption { padding: var(--sp-4) var(--sp-4) var(--sp-5); }
+figcaption .of { margin: 0 0 var(--sp-1); font-family: var(--serif); font-size: var(--fs-sm); font-weight: 500; letter-spacing: .16em; color: var(--primary-d); }
 figcaption h2 { font-family: var(--serif); font-size: var(--fs-lg); font-weight: 600; margin: 0 0 var(--sp-1); letter-spacing: .08em; }
 figcaption p { margin: 0; font-size: var(--fs-base); line-height: 1.7; color: var(--ink-2); }
 .shot .chip { position: absolute; right: var(--sp-3); bottom: var(--sp-3); }
