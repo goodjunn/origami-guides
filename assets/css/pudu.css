@@ -71,8 +71,8 @@ a.card:focus-visible .art { animation: float 3.2s ease-in-out infinite; }
 @keyframes glow { 0%, 100% { opacity: .25; transform: scale(.86); } 50% { opacity: .62; transform: scale(1.06); } }
 @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 @media (max-width: 799px), (hover: none) {
-  .card .art { animation: float 3.2s ease-in-out infinite; will-change: transform; }
-  a.card .halo { animation: glow 3.2s ease-in-out infinite; }
+  .card .art { animation: float 3.2s ease-in-out 2; will-change: transform; }
+  a.card .halo { animation: glow 3.2s ease-in-out 2; }
   .items li:nth-child(3) :is(.art, .halo) { animation-delay: -1.1s; }
   .items li:nth-child(4) :is(.art, .halo) { animation-delay: -2.2s; }
   .items li:nth-child(5) :is(.art, .halo) { animation-delay: -.6s; }
@@ -325,3 +325,12 @@ body.pd .box { display: contents; }
   .pd .items { max-width: 520px; margin-inline: auto; }
 }
 body.pd { overflow-x: clip; }
+.items li[data-art="shoe"] { --item: #D6A95C; }
+.items li[data-art="lotus"] { --item: #C77F93; }
+.items li[data-art="shirt"] { --item: #5F7EA6; }
+.items li[data-art="pants"] { --item: #6F8F78; }
+.items li[data-art="skirt-long"] { --item: #9A6C8A; }
+.items li[data-art="skirt-short"] { --item: #D6916F; }
+.altar .drift.drift-15-4 { --dx: 0px; --dy: 11px; animation-duration: 15s; animation-delay: -4s; }
+.altar .drift.drift-17-11 { --dx: 0px; --dy: 11px; animation-duration: 17s; animation-delay: -11s; }
+.altar .drift.drift-13-2 { --dx: -17px; --dy: -10px; animation-duration: 13s; animation-delay: -2s; }
