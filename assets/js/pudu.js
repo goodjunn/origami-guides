@@ -2,7 +2,7 @@ window.PUDU = {"dates": "https://docs.google.com/spreadsheets/d/1jfB9Y-CaMS8YVo0
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var stage = $('stage'), CACHE = 'pudu-cache-v1', STALE = 5 * 60 * 1000;
-  var data = null, loadedAt = 0, view = '', clock = null, failed = false;
+  var data = null, loadedAt = 0, okAt = 0, view = '', clock = null, failed = false;
   function el(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -75,18 +75,18 @@ window.PUDU = {"dates": "https://docs.google.com/spreadsheets/d/1jfB9Y-CaMS8YVo0
         dates: records(t[0], { year: '年度', date: '國曆', lunar: '農曆', end: '結束時間' }),
         counts: tallies(t[1])
       };
-      loadedAt = Date.now(); failed = false;
-      try { localStorage.setItem(CACHE, JSON.stringify({ at: loadedAt, data: data })); } catch (e) {}
+      loadedAt = okAt = Date.now(); failed = false;
+      try { localStorage.setItem(CACHE, JSON.stringify({ at: okAt, data: data })); } catch (e) {}
       notice('');
       render();
     }).catch(function () {
       loadedAt = Date.now(); failed = true;
-      if (data) { setTimeout(load, 60000); return; }
+      if (data) { setTimeout(load, 60000); renderItems(); return; }
       var old = null;
       try { old = JSON.parse(localStorage.getItem(CACHE)); } catch (e) {}
       if (old && old.data) {
         data = old.data;
-        var d = new Date(old.at);
+        okAt = old.at;
         setTimeout(load, 60000);
         render();
       } else {
@@ -312,7 +312,11 @@ window.PUDU = {"dates": "https://docs.google.com/spreadsheets/d/1jfB9Y-CaMS8YVo0
       var u = parseDate(r.updated);
       if (u && (!latest || u.start > latest.start)) latest = u;
     });
-    $('updated').textContent = latest ? '最後更新時間\u3000' + latest.y + '/' + two(latest.m) + '/' + two(latest.d) : (any ? '' : '尚未有記錄');
+    $('updated').textContent = failed && okAt ? '當前為' + day(okAt) + '的資料' : latest ? '最後更新時間\u3000' + latest.y + '/' + two(latest.m) + '/' + two(latest.d) : (any ? '' : '尚未有記錄');
+  }
+  function day(at) {
+    var d = new Date(at + 8 * 3600000);
+    return d.getUTCFullYear() + '/' + two(d.getUTCMonth() + 1) + '/' + two(d.getUTCDate());
   }
   function renderHistory() {
     var year = currentYear(), by = {};

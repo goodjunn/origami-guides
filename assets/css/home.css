@@ -16,22 +16,23 @@ a.card:hover, a.card:focus-visible {
   box-shadow: inset 0 0 0 1.5px var(--accent), 0 18px 32px -14px rgba(62, 58, 54, .35);
 }
 a.card:focus-visible { outline: 2px solid var(--accent-d); outline-offset: -5px; }
+.card { --faint: #786859; }
 .vt { position: absolute; left: var(--sp-5); top: var(--sp-5); z-index: 1; display: flex; align-items: flex-start; gap: var(--sp-2); pointer-events: none; }
 .card h2 { display: flex; flex-direction: column; align-items: center; margin: 0; font-family: var(--serif); font-size: 32px; line-height: 1; }
 .vn { writing-mode: vertical-rl; font-weight: 700; line-height: 1.08; letter-spacing: .2em; margin-bottom: -.2em; color: var(--ink); }
 .vs { writing-mode: vertical-rl; display: flex; align-items: center; min-width: 1.2em; margin-top: var(--sp-4); padding-top: var(--sp-3); border-top: 1px solid var(--primary);
       font-size: 16px; font-weight: 500; line-height: 1; letter-spacing: .16em; color: var(--ink); }
 .tcy { text-combine-upright: all; letter-spacing: 0; margin-bottom: .16em; }
-.py { writing-mode: vertical-rl; margin-top: 2px; font-family: var(--serif); font-size: 11px; line-height: 1; letter-spacing: .42em; color: var(--primary); }
+.py { writing-mode: vertical-rl; margin-top: 2px; font-family: var(--serif); font-size: 11px; line-height: 1; letter-spacing: .42em; color: var(--faint); }
 .go { position: absolute; right: var(--sp-5); top: var(--sp-5); z-index: 2; display: grid; place-items: center; width: 24px; height: 24px; color: var(--accent); transition: color .2s, transform .2s; }
 .go svg { width: 22px; height: 22px; }
 a.card:hover .go, a.card:focus-visible .go { color: var(--accent-d); transform: translate(2px, -2px); }
-.wait { position: absolute; right: var(--sp-5); bottom: var(--sp-5); z-index: 2; margin-right: -.16em; font-size: 13px; line-height: 1; letter-spacing: .16em; color: var(--primary); }
+.wait { position: absolute; right: var(--sp-5); bottom: var(--sp-5); z-index: 2; margin-right: -.16em; font-size: 13px; line-height: 1; letter-spacing: .16em; color: var(--faint); }
 .stp { position: absolute; right: var(--sp-5); bottom: var(--sp-5); z-index: 1; display: flex; align-items: baseline; align-items: last baseline; gap: 10px;
        margin: 0; font-family: var(--serif); line-height: 1; color: var(--ink); }
 .stp i { font-style: normal; }
 .stp .lb { display: flex; flex-direction: column; align-items: flex-start; width: max-content; gap: 1px; font-size: 12px; }
-.stp .zh { align-self: stretch; display: flex; justify-content: space-between; font-size: 10px; font-weight: 500; color: var(--primary); }
+.stp .zh { align-self: stretch; display: flex; justify-content: space-between; font-size: 10px; font-weight: 500; color: var(--faint); }
 .stp .en { position: relative; margin-right: -.2em; font-weight: 600; letter-spacing: .2em; }
 .stp .en i { position: absolute; left: calc(100% - .14em); bottom: 0; letter-spacing: 0; }
 .stp b { font-size: 28px; font-weight: 700; line-height: 1; font-variant-numeric: lining-nums; }

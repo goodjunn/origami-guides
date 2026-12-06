@@ -1,0 +1,17 @@
+.nf { text-align: center; padding: 0 0 var(--sp-7); }
+.nf-lan { position: relative; width: min(270px, 68vw); aspect-ratio: 200 / 308; margin: 0 auto var(--sp-5); }
+.nf-lan .lan { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 5px 6px rgba(94, 72, 52, .1)); }
+.nf-lan::before { content: ""; position: absolute; left: 19%; right: 19%; top: 24%; aspect-ratio: 1; border-radius: 50%; z-index: 0;
+  background: radial-gradient(closest-side, rgba(246, 190, 112, .34), rgba(246, 190, 112, .12) 55%, transparent); filter: blur(6px); animation: ember 6s ease-in-out infinite; }
+.nf-lan .lan { z-index: 1; }
+.nf-code { position: absolute; z-index: 2; left: 0; right: 0; top: 55.8%; translate: 0 -50%; margin: 0; display: flex; flex-direction: column; align-items: center; font-family: var(--serif); line-height: 1.15; }
+.nf-code b { font-size: clamp(64px, 20vw, 84px); font-weight: 700; letter-spacing: .02em; color: var(--accent-d); font-variant-numeric: lining-nums; }
+.nf-code span { font-size: var(--fs-base); letter-spacing: .24em; text-indent: .24em; color: var(--primary-d); }
+@keyframes ember { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .nf-lan::before { animation: none; opacity: .8; } }
+.nf .plaque { font-family: var(--serif); color: var(--accent-d); }
+.nf-text { margin: var(--sp-4) auto 0; max-width: 24em; font-size: var(--fs-base); color: var(--ink-2); text-wrap: balance; }
+.nf-links { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-3); margin: var(--sp-5) 0 0; }
+.nf-links a { min-height: 44px; display: grid; place-items: center; padding: 0 var(--sp-5); border: 1px solid var(--primary-d); font-family: var(--serif); letter-spacing: .14em; text-decoration: none; color: var(--primary-d); }
+.nf-links a.main { background: var(--primary-d); color: var(--paper-lt); }
+a.nf-link:focus-visible, .nf-links a:focus-visible { outline: 2px solid var(--accent-d); outline-offset: 3px; }

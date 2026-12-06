@@ -324,12 +324,4 @@ body.pd .box { display: contents; }
 @media (min-width: 641px) and (max-width: 899px) {
   .pd .items { max-width: 520px; margin-inline: auto; }
 }
-.items li[data-art="shoe"] { --item: #D6A95C; }
-.items li[data-art="lotus"] { --item: #C77F93; }
-.items li[data-art="shirt"] { --item: #5F7EA6; }
-.items li[data-art="pants"] { --item: #6F8F78; }
-.items li[data-art="skirt-long"] { --item: #9A6C8A; }
-.items li[data-art="skirt-short"] { --item: #D6916F; }
-.altar .drift.drift-15-4 { --dx: 0px; --dy: 11px; animation-duration: 15s; animation-delay: -4s; }
-.altar .drift.drift-17-11 { --dx: 0px; --dy: 11px; animation-duration: 17s; animation-delay: -11s; }
-.altar .drift.drift-13-2 { --dx: -17px; --dy: -10px; animation-duration: 13s; animation-delay: -2s; }
+body.pd { overflow-x: clip; }

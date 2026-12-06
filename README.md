@@ -1,4 +1,4 @@
-# 紙引・手帖｜往生折紙教學
+# 紙引・手帖｜往生摺紙教學
 
 網站：https://goodjunn.github.io/origami-guides/
 
