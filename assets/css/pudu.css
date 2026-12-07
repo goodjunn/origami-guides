@@ -177,10 +177,10 @@ a.card:focus-visible .art { animation: float 3.2s ease-in-out infinite; }
 .strip .s-yr { width: 78%; margin-top: 3.2cqw; padding: 1.2cqw 0; border-block: 1px solid var(--primary); text-align: center;
   font-family: var(--serif); font-weight: 600; font-size: clamp(15px, 5.4cqw, 28px); letter-spacing: .12em; text-indent: .12em; font-variant-numeric: lining-nums; color: var(--ink); }
 .strip .s-row { display: flex; justify-content: center; gap: 2.2cqw; margin: 2.8cqw 0 3.2cqw; }
-.strip .s-en { margin: 0; writing-mode: vertical-rl; font-family: var(--serif); font-size: clamp(8px, 2.3cqw, 11px); line-height: 1.5; letter-spacing: .32em; color: var(--ink-2); }
-.strip .s-lunar { display: flex; flex-direction: column; align-items: center; gap: 1.2cqw; }
+.strip .s-en { margin: 0; writing-mode: vertical-rl; font-family: var(--serif); font-size: clamp(8px, 2.3cqw, 11px); line-height: 1.5; letter-spacing: .32em; color: var(--ink-2); flex: none; width: 3em; white-space: nowrap; }
+.strip .s-lunar { display: flex; flex-direction: column; align-items: center; gap: 1.2cqw; flex: none; }
 .strip .s-lunar .seal { width: clamp(17px, 5cqw, 24px); height: auto; }
-.strip #lunar { margin: 0; writing-mode: vertical-rl; font-family: var(--serif); font-weight: 500; font-size: clamp(12px, 3.7cqw, 18px); letter-spacing: .06em; line-height: 1; color: var(--ink); }
+.strip #lunar { margin: 0; writing-mode: vertical-rl; font-family: var(--serif); font-weight: 500; font-size: clamp(12px, 3.7cqw, 18px); letter-spacing: .06em; line-height: 1; color: var(--ink); width: 1em; white-space: nowrap; }
 .strip .s-foot { padding: 1.6cqw 1.2cqw 1.8cqw; gap: 1.3cqw; }
 .strip .s-tag i { font-style: normal; line-height: 1; }
 .strip .s-tag { flex-direction: column; justify-content: center; font-size: clamp(10px, 2.9cqw, 13px); letter-spacing: .18em; padding-right: 1.6cqw; border-right: 1px solid rgba(255, 253, 248, .55); align-self: stretch; display: flex; align-items: center; }
@@ -216,7 +216,7 @@ a.card:focus-visible .art { animation: float 3.2s ease-in-out infinite; }
 }
 .pd .strip .s-yr { width: 80%; border-color: rgba(140, 122, 107, .5); }
 .pd .strip .s-row { gap: 1.8cqw; align-items: flex-start; }
-.pd .strip .s-en { letter-spacing: .62em; font-size: clamp(7.5px, 2.1cqw, 10px); color: var(--primary); opacity: .75; line-height: 1.7; }
+.pd .strip .s-en { letter-spacing: .62em; font-size: clamp(7.5px, 2.1cqw, 10px); color: var(--primary); opacity: .75; line-height: 1.7; width: 3.4em; }
 .pd .strip .s-lunar { gap: .9cqw; }
 .pd .strip .s-lunar .seal { width: clamp(12px, 3.5cqw, 17px); }
 .pd .strip #lunar { font-size: clamp(10px, 2.8cqw, 13px); letter-spacing: .02em; }
