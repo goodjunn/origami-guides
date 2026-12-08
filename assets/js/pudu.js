@@ -1,4 +1,4 @@
-window.PUDU = {"dates": "https://docs.google.com/spreadsheets/d/1jfB9Y-CaMS8YVo0HaPzDumgpcdJoopyUW4sTLtqq_wE/gviz/tq?tqx=out:csv&headers=1&gid=0", "counts": "https://docs.google.com/spreadsheets/d/1jfB9Y-CaMS8YVo0HaPzDumgpcdJoopyUW4sTLtqq_wE/gviz/tq?tqx=out:csv&headers=1&gid=3"};
+window.PUDU = {"dates": "https://docs.google.com/spreadsheets/d/e/2PACX-1vQeiThYtfk4p_kj4gUsKGKhkOp9hWZ6xKpP-dmhwdNplOCEUTqz92Af0TGK43Ag4im5BFTE2M0HW2-t/pub?single=true&output=csv&gid=0", "counts": "https://docs.google.com/spreadsheets/d/e/2PACX-1vQeiThYtfk4p_kj4gUsKGKhkOp9hWZ6xKpP-dmhwdNplOCEUTqz92Af0TGK43Ag4im5BFTE2M0HW2-t/pub?single=true&output=csv&gid=3"};
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var stage = $('stage'), CACHE = 'pudu-cache-v1', STALE = 5 * 60 * 1000;
