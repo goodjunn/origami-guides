@@ -32,13 +32,16 @@ a { color: inherit; }
 .wrap { max-width: 1200px; margin: 0 auto; padding: 0 var(--sp-5); }
 .top { padding: var(--sp-6) 0 0; display: flex; justify-content: space-between; align-items: center;
        font-size: var(--fs-sm); letter-spacing: .14em; color: var(--ink-2); }
-.top .brand { font-family: var(--serif); font-weight: 500; font-size: var(--fs-md); letter-spacing: .24em; color: var(--primary-d); text-decoration: none; }
+.top .brand { position: relative; padding: var(--sp-1) 0; font-family: var(--serif); font-weight: 500; font-size: var(--fs-md); letter-spacing: .24em; color: var(--primary-d); text-decoration: none; transition: color .2s; }
+.top .brand::after { content: ""; position: absolute; left: 0; right: .24em; bottom: 0; border-bottom: 1.5px solid transparent; transition: border-color .2s; }
+.top .brand:hover, .top .brand:focus-visible { color: var(--accent-d); }
+.top .brand:hover::after, .top .brand:focus-visible::after { border-bottom-color: var(--accent); }
 .menu { display: flex; gap: var(--sp-6); list-style: none; margin: 0; padding: 0; }
 .menu a { font-size: var(--fs-sm); letter-spacing: .16em; color: var(--ink-2); text-decoration: none; padding-bottom: var(--sp-1);
           border-bottom: 1.5px solid transparent; transition: color .2s, border-color .2s; }
 .menu a:hover { color: var(--accent-d); }
 .menu a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
-@media (max-width: 640px) { .menu { gap: var(--sp-4); } .menu a { font-size: var(--fs-sm); letter-spacing: .1em; } .top .brand { font-size: var(--fs-base); letter-spacing: .18em; } }
+@media (max-width: 640px) { .menu { gap: var(--sp-4); } .menu a { font-size: var(--fs-sm); letter-spacing: .1em; } .top .brand { font-size: var(--fs-base); letter-spacing: .18em; } .top .brand::after { right: .18em; } }
 footer.site { margin: var(--sp-9) 0 0; padding: var(--sp-6) 0 var(--sp-7); border-top: 1px solid var(--line); font-size: var(--fs-sm);
               letter-spacing: .08em; color: var(--ink-2); text-align: center; }
 footer.site p { margin: 0; }
