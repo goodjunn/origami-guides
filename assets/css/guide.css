@@ -53,6 +53,14 @@ figcaption p { margin: 0; font-size: var(--fs-base); line-height: 1.7; color: va
 .remind p { margin: var(--sp-2) 0 0; font-size: var(--fs-sm); letter-spacing: .04em; }
 .back { margin: var(--sp-6) 0 0; text-align: center; }
 .back a { display: inline-block; padding: var(--sp-3) var(--sp-4); font-size: var(--fs-base); color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 6px; }
+.rail { position: fixed; right: 6px; top: 50%; transform: translateY(-50%); z-index: 5; display: flex; flex-direction: column; gap: 6px;
+        opacity: 0; pointer-events: none; transition: opacity .25s; }
+.rail.on { opacity: 1; }
+.rail i { display: block; width: 4px; height: 14px; border-radius: 2px; background: var(--gilt); opacity: .35; transition: height .2s, opacity .2s, background-color .2s; }
+.rail i.done { opacity: .8; }
+.rail i.now { height: 24px; background: var(--accent); opacity: 1; }
+@media (min-width: 800px) { .rail { display: none; } }
+@media (prefers-reduced-motion: reduce) { .rail, .rail i { transition: none; } }
 @media (min-width: 800px) {
   header.intro { grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--sp-6); padding: var(--sp-5) 0 var(--sp-6); }
   .cover { justify-self: center; width: 100%; max-width: 320px; aspect-ratio: 360 / 330; }
@@ -67,7 +75,7 @@ figcaption p { margin: 0; font-size: var(--fs-base); line-height: 1.7; color: va
 }
 @media print {
   body { background: #fff; }
-  .top, footer.site, .sand, .back { display: none; }
+  .top, footer.site, .sand, .back, .rail { display: none; }
   .wrap.guide { padding: 0; max-width: none; }
   .band { border-image: none; padding-top: 0; }
   .steps { grid-template-columns: repeat(3, 1fr); gap: var(--sp-4); }

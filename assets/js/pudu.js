@@ -240,6 +240,7 @@ window.PUDU = {"dates": "https://docs.google.com/spreadsheets/d/e/2PACX-1vQeiThY
     week.textContent = date ? '星期' + '日一二三四五六'[new Date(Date.UTC(date.y, date.m - 1, date.d)).getUTCDay()] : '';
     week.hidden = !date;
   }
+  var viewSent = false;
   function renderStage() {
     var year = currentYear();
     var row = data.dates.filter(function (r) { return +r.year === year; }).pop();
@@ -249,6 +250,13 @@ window.PUDU = {"dates": "https://docs.google.com/spreadsheets/d/e/2PACX-1vQeiThY
     else if (now < date.start) state = 'before';
     else if (now >= date.start + 86400000 || (end && now >= end.at)) state = 'over';
     else state = 'today';
+    if (!viewSent) {
+      viewSent = true;
+      var info = { state: state };
+      if (state === 'before') info.days_to_event = Math.ceil((date.start - now) / 86400000);
+      if (typeof gtag === 'function') gtag('event', 'pudu_view', info);
+      if (typeof clarity === 'function') clarity('event', 'pudu_view_' + state);
+    }
     if (state === 'soon') incense(1, 'new');
     else if (state === 'before') incense(.3 + .58 * Math.min(1, (date.start - now) / (BURN_DAYS * 86400000)), 'burn');
     else if (state === 'today') {

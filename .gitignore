@@ -12,3 +12,7 @@ design/
 .claude/
 
 tools/
+
+# 教學原始照片（約 2 MB）：網站用的是縮小後的 web/，原圖只留本機並由 tools/backup.sh 備份到私有庫
+guides/*/images/
+.playwright-mcp/
